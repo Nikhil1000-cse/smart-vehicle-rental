@@ -1,0 +1,363 @@
+/* =====================================================
+   SIDEBAR OVERLAY
+===================================================== */
+
+.sidebar-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1998;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+
+.sidebar-overlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+#sidebar.sidebar {
+
+    position: fixed;
+
+    top: 0;
+
+    left: -280px;
+
+    width: 280px;
+
+    height: 100vh;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    z-index: 1999;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        8px 0 30px rgba(0, 0, 0, 0.25);
+
+    transition:
+        left 0.28s ease;
+}
+
+
+/* =====================================================
+   OPEN
+===================================================== */
+
+#sidebar.sidebar.open {
+
+    left: 0;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+#sidebar .sidebar-header {
+
+    width: 100%;
+
+    min-height: 88px;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    box-sizing: border-box;
+}
+
+
+#sidebar .sidebar-header h4 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+
+#sidebar .sidebar-subtitle {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #9ca3af;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+#sidebar .sidebar-close-btn {
+
+    width: 38px;
+
+    height: 38px;
+
+    padding: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+
+
+#sidebar .sidebar-close-btn:hover {
+
+    background: #1f2937;
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+#sidebar .sidebar-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    margin: 0;
+
+    background: rgba(255,255,255,0.12);
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+#sidebar .sidebar-nav {
+
+    list-style: none !important;
+
+    margin: 0 !important;
+
+    padding: 18px 12px !important;
+}
+
+
+#sidebar .sidebar-nav .nav-item {
+
+    list-style: none !important;
+
+    margin: 4px 0 !important;
+
+    padding: 0 !important;
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+#sidebar .sidebar-nav .sidebar-link {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 14px !important;
+
+    border-radius: 9px;
+
+    color: #d1d5db !important;
+
+    background: transparent !important;
+
+    text-decoration: none !important;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+#sidebar .sidebar-nav .sidebar-link i {
+
+    width: 22px;
+
+    min-width: 22px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+#sidebar .sidebar-nav .sidebar-link:hover {
+
+    background: #1f2937 !important;
+
+    color: #ffffff !important;
+
+    transform: translateX(2px);
+}
+
+
+/* =====================================================
+   ACTIVE
+===================================================== */
+
+#sidebar .sidebar-nav .sidebar-link.active {
+
+    background: #2563eb !important;
+
+    color: #ffffff !important;
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+#sidebar .sidebar-bottom {
+
+    margin-top: auto;
+
+    padding-bottom: 12px;
+}
+
+
+#sidebar .sidebar-logout {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    width: calc(100% - 24px);
+
+    margin: 12px;
+
+    padding: 12px 14px !important;
+
+    border-radius: 9px;
+
+    color: #f87171 !important;
+
+    text-decoration: none !important;
+
+    box-sizing: border-box;
+}
+
+
+#sidebar .sidebar-logout:hover {
+
+    background: #1f2937;
+
+    color: #ef4444 !important;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body.sidebar-open {
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    #sidebar.sidebar {
+
+        width: 280px;
+
+        left: -280px;
+    }
+
+}

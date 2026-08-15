@@ -1,0 +1,263 @@
+/* ===========================
+   ADMIN ANALYTICS
+=========================== */
+
+body{
+    background:#f4f7fb;
+}
+
+/* Page */
+
+.analytics-page{
+
+    padding:30px;
+}
+
+/* Heading */
+
+.analytics-title{
+
+    font-size:32px;
+    font-weight:700;
+
+    color:#212529;
+
+    margin-bottom:30px;
+}
+
+/* Cards */
+
+.analytics-card{
+
+    border:none;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+}
+
+.analytics-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 35px rgba(0,0,0,.15);
+}
+
+.analytics-card .card-body{
+
+    padding:25px;
+}
+
+.analytics-card h6{
+
+    color:#111111 !important;
+
+    font-size:16px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:18px;
+
+    text-shadow:none;
+}
+
+.analytics-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin:0;
+}
+
+/* Colored cards */
+
+.card-users{
+
+    background:#0d6efd;
+
+    color:white;
+}
+
+.card-customers{
+
+    background:#198754;
+
+    color:white;
+}
+
+.card-owners{
+
+    background:#fd7e14;
+
+    color:white;
+}
+
+.card-vehicles{
+
+    background:#6f42c1;
+
+    color:white;
+}
+
+.card-available{
+
+    background:#20c997;
+
+    color:white;
+}
+
+.card-unavailable{
+
+    background:#dc3545;
+
+    color:white;
+}
+
+.card-bookings{
+
+    background:#0dcaf0;
+
+    color:white;
+}
+
+.card-revenue{
+
+    background:#ffc107;
+
+    color:#212529;
+}
+
+/* Panels */
+
+.analytics-panel{
+
+    background:white;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    overflow:hidden;
+
+    margin-top:30px;
+}
+
+.analytics-panel .card-header{
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    padding:15px 20px;
+}
+
+.analytics-panel .card-body{
+
+    padding:25px;
+}
+
+/* Booking status */
+
+.analytics-status{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+}
+
+.analytics-status li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px;
+
+    border-bottom:1px solid #ececec;
+
+    font-size:16px;
+}
+
+.analytics-status li:last-child{
+
+    border-bottom:none;
+}
+
+.analytics-status span{
+
+    font-weight:bold;
+}
+
+/* Table */
+
+.analytics-table{
+
+    width:100%;
+}
+
+.analytics-table th{
+
+    width:45%;
+
+    color:#495057;
+
+    font-weight:600;
+
+    padding:15px;
+}
+
+.analytics-table td{
+
+    font-weight:700;
+
+    padding:15px;
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.analytics-page{
+
+padding:15px;
+
+}
+
+.analytics-card{
+
+margin-bottom:20px;
+
+}
+
+.analytics-title{
+
+font-size:28px;
+
+}
+
+.analytics-card h2{
+
+font-size:28px;
+
+}
+
+}

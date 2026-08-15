@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+Edit Owner Profile
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/owner_profile.css' %}"
+>
+
+<style>
+
+.profile-edit-card {
+    max-width: 950px;
+    margin: auto;
+}
+
+.preview-cover {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.preview-profile {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.image-preview-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-5">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div
+        class="d-flex
+               justify-content-between
+               align-items-center
+               mb-4"
+    >
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+
+                Edit Profile
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                Update your business profile information
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'my_owner_profile' %}?sid={{ sid }}"
+            class="btn btn-secondary"
+        >
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back to Profile
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         MESSAGES
+    ====================================================== -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div
+                class="alert
+                       alert-{{ message.tags|default:'info' }}"
+            >
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         EDIT CARD
+    ====================================================== -->
+
+    <div class="card shadow-lg border-0 profile-edit-card">
+
+
+        <div class="card-body p-4 p-md-5">
+
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+
+                <!-- =================================================
+                     CURRENT COVER
+                ================================================== -->
+
+                <div class="image-preview-box">
+
+                    {% if owner.cover_image %}
+
+                        <img
+                            id="coverPreview"
+                            src="http://127.0.0.1:8000/{{ owner.cover_image }}"
+                            class="preview-cover"
+                            alt="Current cover"
+                        >
+
+                    {% else %}
+
+                        <img
+                            id="coverPreview"
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600"
+                            class="preview-cover"
+                            alt="Cover"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- COVER -->
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="cover_image"
+                    >
+
+                        <i class="bi bi-image"></i>
+
+                        Cover Photo
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="cover_image"
+                        name="cover_image"
+                        class="form-control"
+                        accept="image/*"
+                    >
+
+                    <small class="text-muted">
+
+                        Upload a new cover photo
+                        or keep the existing one.
+
+                    </small>
+
+                </div>
+
+
+                <!-- =================================================
+                     PROFILE PHOTO
+                ================================================== -->
+
+                <div class="image-preview-box">
+
+                    {% if owner.profile_image %}
+
+                        <img
+                            id="profilePreview"
+                            src="http://127.0.0.1:8000/{{ owner.profile_image }}"
+                            class="preview-profile"
+                            alt="Current profile"
+                        >
+
+                    {% else %}
+
+                        <img
+                            id="profilePreview"
+                            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                            class="preview-profile"
+                            alt="Profile"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="profile_image"
+                    >
+
+                        <i class="bi bi-person-circle"></i>
+
+                        Profile Photo
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="profile_image"
+                        name="profile_image"
+                        class="form-control"
+                        accept="image/*"
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     NAME
+                ================================================== -->
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="full_name"
+                    >
+
+                        Business / Owner Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        class="form-control form-control-lg"
+                        value="{{ owner.full_name }}"
+                        minlength="3"
+                        maxlength="50"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     CITY
+                ================================================== -->
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="city"
+                    >
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        Location / City
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        class="form-control form-control-lg"
+                        value="{{ owner.city }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     PHONE
+                ================================================== -->
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="phone"
+                    >
+
+                        <i class="bi bi-telephone"></i>
+
+                        Phone
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        name="phone"
+                        class="form-control form-control-lg"
+                        value="{{ owner.phone }}"
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                ================================================== -->
+
+                <div class="mb-4">
+
+                    <label
+                        class="form-label"
+                        for="about"
+                    >
+
+                        <i class="bi bi-card-text"></i>
+
+                        Description / About
+
+                    </label>
+
+                    <textarea
+                        id="about"
+                        name="about"
+                        class="form-control"
+                        rows="6"
+                        placeholder="Describe your rental business..."
+                    >{{ owner.about }}</textarea>
+
+                </div>
+
+
+                <!-- =================================================
+                     BUTTONS
+                ================================================== -->
+
+                <div
+                    class="d-flex
+                           gap-3
+                           justify-content-end"
+                >
+
+                    <a
+                        href="{% url 'my_owner_profile' %}?sid={{ sid }}"
+                        class="btn btn-outline-secondary btn-lg"
+                    >
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg"
+                    >
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================================
+     IMAGE PREVIEW JAVASCRIPT
+=========================================================== -->
+
+<script>
+
+const profileInput =
+    document.getElementById("profile_image");
+
+const profilePreview =
+    document.getElementById("profilePreview");
+
+
+if (profileInput) {
+
+    profileInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.files &&
+                this.files[0]
+            ) {
+
+                profilePreview.src =
+                    URL.createObjectURL(
+                        this.files[0]
+                    );
+
+            }
+
+        }
+    );
+
+}
+
+
+const coverInput =
+    document.getElementById("cover_image");
+
+const coverPreview =
+    document.getElementById("coverPreview");
+
+
+if (coverInput) {
+
+    coverInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.files &&
+                this.files[0]
+            ) {
+
+                coverPreview.src =
+                    URL.createObjectURL(
+                        this.files[0]
+                    );
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+{% endblock %}

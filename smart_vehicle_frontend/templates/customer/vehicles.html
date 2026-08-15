@@ -1,0 +1,786 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Vehicles{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Available Vehicles
+            </h2>
+
+            <p class="text-muted mb-0">
+                Find the perfect vehicle for your journey
+            </p>
+
+        </div>
+
+
+        <!-- ================================================== -->
+        <!-- FILTER BUTTON -->
+        <!-- ================================================== -->
+
+        <div class="search-filter-container">
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#filterModal"
+            >
+
+                <i class="bi bi-funnel"></i>
+
+                Filter
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================== -->
+    <!-- ERROR MESSAGE -->
+    <!-- ================================================== -->
+
+    {% if error %}
+
+        <div class="alert alert-danger">
+
+            {{ error }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ================================================== -->
+    <!-- ACTIVE FILTER MESSAGE -->
+    <!-- ================================================== -->
+
+    {% if request.GET.location or request.GET.brand or request.GET.fuel_type or request.GET.transmission or request.GET.min_price or request.GET.max_price %}
+
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <i class="bi bi-funnel-fill"></i>
+
+                <strong>
+                    Filters applied
+                </strong>
+
+            </div>
+
+            <a
+                href="{% url 'vehicles' %}?sid={{ sid }}"
+                class="btn btn-sm btn-outline-primary"
+            >
+
+                Clear Filters
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ================================================== -->
+    <!-- VEHICLE CARDS -->
+    <!-- ================================================== -->
+
+    <div class="row g-4">
+
+        {% for vehicle in vehicles %}
+
+            <div class="col-md-6 col-lg-4 col-xl-3">
+
+                <div class="card shadow-sm border-0 h-100">
+
+
+                    <!-- ================================================== -->
+                    <!-- VEHICLE IMAGE -->
+                    <!-- ================================================== -->
+
+                    <img
+                        src="{{ vehicle.image_url }}"
+                        class="card-img-top"
+                        style="
+                            height:220px;
+                            object-fit:cover;
+                        "
+                        alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                        onerror="
+                            this.onerror=null;
+                            this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800';
+                        "
+                    >
+
+
+                    <!-- ================================================== -->
+                    <!-- VEHICLE INFORMATION -->
+                    <!-- ================================================== -->
+
+                    <div class="card-body d-flex flex-column p-3">
+
+
+                        <!-- ================================================== -->
+                        <!-- BRAND + MODEL -->
+                        <!-- ================================================== -->
+
+                        <h5 class="fw-bold mb-2">
+
+                            {{ vehicle.brand|title }}
+
+                            {{ vehicle.model }}
+
+                        </h5>
+
+
+                        <!-- ================================================== -->
+                        <!-- VEHICLE OWNER -->
+                        <!-- ================================================== -->
+
+                        <div class="mb-2">
+
+                            <span class="text-muted small">
+
+                                <i class="bi bi-person-circle"></i>
+
+                                Owner
+
+                            </span>
+
+                            <span class="fw-semibold ms-1">
+
+                                {{ vehicle.owner_name|default:"Vehicle Owner" }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ================================================== -->
+                        <!-- LOCATION -->
+                        <!-- ================================================== -->
+
+                        <p class="text-muted mb-3">
+
+                            <i class="bi bi-geo-alt"></i>
+
+                            {{ vehicle.location|title }}
+
+                        </p>
+
+
+                        <!-- ================================================== -->
+                        <!-- TRANSMISSION + FUEL -->
+                        <!-- ================================================== -->
+
+                        <div class="mb-3">
+
+                            <span class="badge bg-info me-1">
+
+                                {{ vehicle.transmission|title }}
+
+                            </span>
+
+
+                            <span class="badge bg-secondary">
+
+                                {{ vehicle.fuel_type|title }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ================================================== -->
+                        <!-- SEATS -->
+                        <!-- ================================================== -->
+
+                        <p class="mb-3">
+
+                            <i class="bi bi-people-fill"></i>
+
+                            {{ vehicle.seating_capacity }}
+
+                            Seats
+
+                        </p>
+
+
+                        <!-- ================================================== -->
+                        <!-- PRICE -->
+                        <!-- ================================================== -->
+
+                        <div class="mb-3">
+
+                            <span class="fs-4 fw-bold text-success">
+
+                                ₹{{ vehicle.rental_price }}
+
+                            </span>
+
+                            <span class="text-muted">
+
+                                / day
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ================================================== -->
+                        <!-- AVAILABILITY -->
+                        <!-- ================================================== -->
+
+                        {% if vehicle.availability %}
+
+                            <span class="badge bg-success mb-3">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                Available
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger mb-3">
+
+                                <i class="bi bi-x-circle"></i>
+
+                                Not Available
+
+                            </span>
+
+                        {% endif %}
+
+
+                        <!-- ================================================== -->
+                        <!-- VIEW DETAILS -->
+                        <!-- ================================================== -->
+
+                        <div class="mt-auto">
+
+                            <a
+                                href="{% url 'vehicle_details' vehicle.id %}?sid={{ sid }}"
+                                class="btn btn-primary w-100"
+                            >
+
+                                <i class="bi bi-eye"></i>
+
+                                View Details
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="alert alert-warning text-center py-4">
+
+                    <i class="bi bi-car-front fs-2"></i>
+
+                    <h5 class="mt-2 mb-1">
+
+                        No vehicles found
+
+                    </h5>
+
+                    <p class="mb-0">
+
+                        Try changing your filters.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<!-- ====================================================== -->
+<!-- FILTER MODAL -->
+<!-- ====================================================== -->
+
+<div
+    class="modal fade"
+    id="filterModal"
+    tabindex="-1"
+    aria-labelledby="filterModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow">
+
+
+            <!-- ================================================== -->
+            <!-- MODAL HEADER -->
+            <!-- ================================================== -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title fw-bold"
+                        id="filterModalLabel"
+                    >
+
+                        <i class="bi bi-funnel"></i>
+
+                        Filter Vehicles
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Refine your vehicle search
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                >
+                </button>
+
+            </div>
+
+
+            <!-- ================================================== -->
+            <!-- FILTER FORM -->
+            <!-- ================================================== -->
+
+            <form
+                method="GET"
+                action="{% url 'vehicles' %}"
+            >
+
+                <!-- Keep SID -->
+
+                <input
+                    type="hidden"
+                    name="sid"
+                    value="{{ sid }}"
+                >
+
+
+                <div class="modal-body p-4">
+
+
+                    <!-- ================================================== -->
+                    <!-- LOCATION -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="location"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-geo-alt"></i>
+
+                            Location
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            class="form-control"
+                            value="{{ request.GET.location }}"
+                            placeholder="Example: Jaipur"
+                        >
+
+                    </div>
+
+
+
+                    <!-- ================================================== -->
+                    <!-- BRAND -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="brand"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-car-front"></i>
+
+                            Brand
+
+                        </label>
+
+
+                        <select
+                            id="brand"
+                            name="brand"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Brands
+                            </option>
+
+
+                            <option
+                                value="BMW"
+                                {% if request.GET.brand|lower == "bmw" %}
+                                    selected
+                                {% endif %}
+                            >
+                                BMW
+                            </option>
+
+
+                            <option
+                                value="Toyota"
+                                {% if request.GET.brand|lower == "toyota" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Toyota
+                            </option>
+
+
+                            <option
+                                value="Mahindra"
+                                {% if request.GET.brand|lower == "mahindra" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Mahindra
+                            </option>
+
+
+                            <option
+                                value="Hyundai"
+                                {% if request.GET.brand|lower == "hyundai" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Hyundai
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ================================================== -->
+                    <!-- FUEL TYPE -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="fuel_type"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-fuel-pump"></i>
+
+                            Fuel Type
+
+                        </label>
+
+
+                        <select
+                            id="fuel_type"
+                            name="fuel_type"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Fuel Types
+                            </option>
+
+
+                            <option
+                                value="petrol"
+                                {% if request.GET.fuel_type|lower == "petrol" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Petrol
+
+                            </option>
+
+
+                            <option
+                                value="diesel"
+                                {% if request.GET.fuel_type|lower == "diesel" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Diesel
+
+                            </option>
+
+
+                            <option
+                                value="electric"
+                                {% if request.GET.fuel_type|lower == "electric" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Electric
+
+                            </option>
+
+
+                            <option
+                                value="hybrid"
+                                {% if request.GET.fuel_type|lower == "hybrid" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Hybrid
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ================================================== -->
+                    <!-- TRANSMISSION -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="transmission"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-gear"></i>
+
+                            Transmission
+
+                        </label>
+
+
+                        <select
+                            id="transmission"
+                            name="transmission"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Transmissions
+                            </option>
+
+
+                            <option
+                                value="manual"
+                                {% if request.GET.transmission|lower == "manual" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Manual
+
+                            </option>
+
+
+                            <option
+                                value="automatic"
+                                {% if request.GET.transmission|lower == "automatic" %}
+                                    selected
+                                {% endif %}
+                            >
+
+                                Automatic
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ================================================== -->
+                    <!-- MINIMUM PRICE -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="min_price"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-currency-rupee"></i>
+
+                            Minimum Price / Day
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+
+                                ₹
+
+                            </span>
+
+
+                            <input
+                                type="number"
+                                id="min_price"
+                                name="min_price"
+                                class="form-control"
+                                value="{{ request.GET.min_price }}"
+                                placeholder="Example: 5000"
+                                min="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ================================================== -->
+                    <!-- MAXIMUM PRICE -->
+                    <!-- ================================================== -->
+
+                    <div class="mb-3">
+
+                        <label
+                            for="max_price"
+                            class="form-label fw-semibold"
+                        >
+
+                            <i class="bi bi-currency-rupee"></i>
+
+                            Maximum Price / Day
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+
+                                ₹
+
+                            </span>
+
+
+                            <input
+                                type="number"
+                                id="max_price"
+                                name="max_price"
+                                class="form-control"
+                                value="{{ request.GET.max_price }}"
+                                placeholder="Example: 10000"
+                                min="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================================================== -->
+                <!-- MODAL FOOTER -->
+                <!-- ================================================== -->
+
+                <div class="modal-footer">
+
+
+                    <!-- CLEAR -->
+
+                    <a
+                        href="{% url 'vehicles' %}?sid={{ sid }}"
+                        class="btn btn-outline-secondary"
+                    >
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+
+                        Clear
+
+                    </a>
+
+
+                    <!-- APPLY -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="bi bi-funnel-fill"></i>
+
+                        Apply Filters
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Vehicle Details{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            Vehicle Details
+        </h2>
+
+        <a
+            href="{% url 'admin_vehicles' %}?sid={{ sid }}"
+            class="btn btn-secondary"
+        >
+            ← Back
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         VEHICLE MAIN SECTION
+    ====================================================== -->
+
+    <div class="row">
+
+        <!-- =================================================
+             VEHICLE IMAGES
+        ================================================== -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    {% if vehicle.image_urls %}
+
+                        <!-- MAIN IMAGE -->
+
+                        <img
+                            src="{{ vehicle.image_urls.0 }}"
+                            class="img-fluid rounded mb-3"
+                            style="
+                                width:100%;
+                                height:350px;
+                                object-fit:cover;
+                            "
+                            alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                        >
+
+
+                        <!-- THUMBNAILS -->
+
+                        <div class="row">
+
+                            {% for image in vehicle.image_urls %}
+
+                                <div class="col-4 mb-3">
+
+                                    <img
+                                        src="{{ image }}"
+                                        class="img-fluid rounded border"
+                                        style="
+                                            height:120px;
+                                            object-fit:cover;
+                                            width:100%;
+                                        "
+                                        alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                                    >
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <img
+                            src="{% static 'images/no-image.png' %}"
+                            class="img-fluid rounded"
+                            alt="No vehicle image"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             VEHICLE INFORMATION
+        ================================================== -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h3 class="fw-bold mb-3">
+
+                        {{ vehicle.brand }}
+
+                        {{ vehicle.model }}
+
+                    </h3>
+
+
+                    <table class="table">
+
+
+                        <!-- BRAND -->
+
+                        <tr>
+
+                            <th>
+                                Brand
+                            </th>
+
+                            <td>
+                                {{ vehicle.brand|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- MODEL -->
+
+                        <tr>
+
+                            <th>
+                                Model
+                            </th>
+
+                            <td>
+                                {{ vehicle.model|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- YEAR -->
+
+                        <tr>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <td>
+                                {{ vehicle.year|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- FUEL TYPE -->
+
+                        <tr>
+
+                            <th>
+                                Fuel Type
+                            </th>
+
+                            <td>
+                                {{ vehicle.fuel_type|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- TRANSMISSION -->
+
+                        <tr>
+
+                            <th>
+                                Transmission
+                            </th>
+
+                            <td>
+                                {{ vehicle.transmission|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- SEATS -->
+
+                        <tr>
+
+                            <th>
+                                Seats
+                            </th>
+
+                            <td>
+                                {{ vehicle.seating_capacity|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- MILEAGE -->
+
+                        <tr>
+
+                            <th>
+                                Mileage
+                            </th>
+
+                            <td>
+                                {{ vehicle.mileage|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- RENTAL PRICE -->
+
+                        <tr>
+
+                            <th>
+                                Rental Price
+                            </th>
+
+                            <td>
+
+                                {% if vehicle.rental_price %}
+                                    ₹{{ vehicle.rental_price }}/day
+                                {% else %}
+                                    N/A
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- LOCATION -->
+
+                        <tr>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <td>
+                                {{ vehicle.location|default:"N/A" }}
+                            </td>
+
+                        </tr>
+
+
+                        <!-- =================================================
+                             STATUS REMOVED
+                             
+                             IMPORTANT:
+                             There is intentionally NO status row here.
+                        ================================================== -->
+
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DESCRIPTION
+    ====================================================== -->
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header">
+
+            <strong>
+                Description
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            {{ vehicle.description|default:"No description available." }}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         OWNER INFORMATION
+    ====================================================== -->
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header">
+
+            <strong>
+                Owner Information
+            </strong>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <table class="table mb-0">
+
+
+                <!-- OWNER NAME -->
+
+                <tr>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <td>
+
+                        {% if vehicle.owner.name %}
+                            {{ vehicle.owner.name }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+                <!-- OWNER EMAIL -->
+
+                <tr>
+
+                    <th>
+                        Email
+                    </th>
+
+                    <td>
+
+                        {% if vehicle.owner.email %}
+                            {{ vehicle.owner.email }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+                <!-- OWNER PHONE -->
+
+                <tr>
+
+                    <th>
+                        Phone
+                    </th>
+
+                    <td>
+
+                        {% if vehicle.owner.phone %}
+                            {{ vehicle.owner.phone }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACTIONS
+    ====================================================== -->
+
+    <div class="mt-4 mb-5">
+
+        <!--
+            DELETE MUST BE POST because the Django
+            delete_admin_vehicle view expects POST.
+        -->
+
+        <form
+            method="POST"
+            action="{% url 'delete_admin_vehicle' vehicle.id %}?sid={{ sid }}"
+            style="display:inline;"
+            onsubmit="return confirm('Are you sure you want to delete this vehicle permanently?');"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn btn-danger"
+            >
+
+                <i class="bi bi-trash"></i>
+
+                Delete Vehicle
+
+            </button>
+
+        </form>
+
+
+        <!-- BACK BUTTON -->
+
+        <a
+            href="{% url 'admin_vehicles' %}?sid={{ sid }}"
+            class="btn btn-secondary ms-2"
+        >
+
+            ← Back to Vehicles
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

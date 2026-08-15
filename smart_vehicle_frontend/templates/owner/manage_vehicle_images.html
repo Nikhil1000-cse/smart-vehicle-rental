@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Vehicle Images{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Manage Vehicle Images
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ vehicle.brand|title }} {{ vehicle.model }}
+            </p>
+
+        </div>
+
+        <a href="{% url 'owner_vehicles' %}?sid={{ sid }}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to My Vehicles
+
+        </a>
+
+    </div>
+
+
+    <!-- Error Message -->
+
+    {% if error %}
+
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            {{ error }}
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Success Message -->
+
+    {% if success %}
+
+        <div class="alert alert-success alert-dismissible fade show">
+
+            {{ success }}
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Upload Images Section -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="mb-3">
+
+                <i class="bi bi-images"></i>
+                Upload More Images
+
+            </h4>
+
+
+            <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Select Vehicle Images
+                        </label>
+
+                        <input
+                            type="file"
+                            name="images"
+                            class="form-control"
+                            accept="image/*"
+                            multiple
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="bi bi-upload"></i>
+
+                        Upload Images
+
+                    </button>
+
+                </form>
+
+        </div>
+
+    </div>
+
+    <!-- Current Images Section -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h4 class="mb-0">
+
+                    <i class="bi bi-card-image"></i>
+                    Current Images
+
+                </h4>
+
+
+                {% if vehicle_images %}
+
+                    <span class="badge bg-primary">
+
+                        {{ vehicle_images|length }}
+                        Image{{ vehicle_images|length|pluralize }}
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            {% if vehicle_images %}
+
+
+              <div class="row g-4">
+
+                    {% for image in vehicle_images %}
+
+                    <div class="col-md-4">
+
+                        <div class="card shadow-sm h-100">
+
+                            <!-- Vehicle Image -->
+
+                            <img
+                                src="{{ image.url }}"
+                                class="card-img-top"
+                                alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                                style="
+                                    height:220px;
+                                    width:100%;
+                                    object-fit:cover;
+                                "
+                                onerror="
+                                    this.onerror=null;
+                                    this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800';
+                                "
+                            >
+
+                            <div class="card-body text-center">
+
+                                <p class="small text-muted text-truncate">
+                                    {{ image.path }}
+                                </p>
+
+                                <!-- DELETE IMAGE -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_vehicle_image' vehicle.id %}"
+                                    class="d-inline"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="image_path"
+                                        value="{{ image.path }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger"
+                                        onclick="
+                                            return confirm(
+                                                'Are you sure you want to delete this vehicle image?'
+                                            );
+                                        "
+                                    >
+
+                                        <i class="bi bi-trash"></i>
+
+                                        Delete Image
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+
+                        <div class="alert alert-warning">
+
+                            No vehicle images uploaded.
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,345 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Vehicle{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Edit Vehicle
+            </h2>
+
+            <p class="text-muted mb-0">
+                Update {{ vehicle.brand|title }} {{ vehicle.model }}
+            </p>
+
+        </div>
+
+        <a href="{% url 'owner_vehicles' %}"
+           class="btn btn-outline-secondary">
+
+            Back to My Vehicles
+
+        </a>
+
+    </div>
+
+
+    <!-- Error -->
+
+    {% if error %}
+
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="sid"
+                    value="{{ sid }}"
+                >
+
+                <div class="row">
+
+
+                    <!-- Brand -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Brand
+                        </label>
+
+                        <input
+                            type="text"
+                            name="brand"
+                            class="form-control"
+                            value="{{ vehicle.brand }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Model -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Model
+                        </label>
+
+                        <input
+                            type="text"
+                            name="model"
+                            class="form-control"
+                            value="{{ vehicle.model }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Year -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Year
+                        </label>
+
+                        <input
+                            type="number"
+                            name="year"
+                            class="form-control"
+                            value="{{ vehicle.year }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Fuel Type -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Fuel Type
+                        </label>
+
+                        <select
+                            name="fuel_type"
+                            class="form-select"
+                            required>
+
+                            <option
+                                value="petrol"
+                                {% if vehicle.fuel_type == "petrol" %}selected{% endif %}>
+                                Petrol
+                            </option>
+
+                            <option
+                                value="diesel"
+                                {% if vehicle.fuel_type == "diesel" %}selected{% endif %}>
+                                Diesel
+                            </option>
+
+                            <option
+                                value="electric"
+                                {% if vehicle.fuel_type == "electric" %}selected{% endif %}>
+                                Electric
+                            </option>
+
+                            <option
+                                value="cng"
+                                {% if vehicle.fuel_type == "cng" %}selected{% endif %}>
+                                CNG
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Transmission -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Transmission
+                        </label>
+
+                        <select
+                            name="transmission"
+                            class="form-select"
+                            required>
+
+                            <option
+                                value="manual"
+                                {% if vehicle.transmission == "manual" %}selected{% endif %}>
+                                Manual
+                            </option>
+
+                            <option
+                                value="automatic"
+                                {% if vehicle.transmission == "automatic" %}selected{% endif %}>
+                                Automatic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Seating -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Seating Capacity
+                        </label>
+
+                        <input
+                            type="number"
+                            name="seating_capacity"
+                            class="form-control"
+                            min="1"
+                            value="{{ vehicle.seating_capacity }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Mileage -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Mileage
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="mileage"
+                            class="form-control"
+                            value="{{ vehicle.mileage }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Price -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Rental Price / Day
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="rental_price"
+                            class="form-control"
+                            value="{{ vehicle.rental_price }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Location -->
+
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            class="form-control"
+                            value="{{ vehicle.location }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- Availability -->
+
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label">
+                            Availability
+                        </label>
+
+                        <select
+                            name="availability"
+                            class="form-select">
+
+                            <option
+                                value="true"
+                                {% if vehicle.availability %}selected{% endif %}>
+
+                                Available
+
+                            </option>
+
+                            <option
+                                value="false"
+                                {% if not vehicle.availability %}selected{% endif %}>
+
+                                Unavailable
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Description -->
+
+                    <div class="col-md-12 mb-4">
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            required>{{ vehicle.description }}</textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning">
+
+                        <i class="bi bi-check-circle"></i>
+                        Update Vehicle
+
+                    </button>
+
+                    <a
+                        href="{% url 'owner_vehicles' %}"
+                        class="btn btn-outline-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

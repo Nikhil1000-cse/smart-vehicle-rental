@@ -1,0 +1,501 @@
+{% load static %}
+
+<!-- =========================================================
+     SIDEBAR OVERLAY
+========================================================= -->
+
+<div
+    id="sidebarOverlay"
+    class="sidebar-overlay">
+</div>
+
+
+<!-- =========================================================
+     URBANDRIVE SIDEBAR
+========================================================= -->
+
+<aside
+    id="sidebar"
+    class="sidebar"
+    aria-label="Main navigation">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="sidebar-header">
+
+        <div class="sidebar-brand">
+
+            <h4 class="mb-0">
+                UrbanDrive
+            </h4>
+
+            <span class="sidebar-subtitle">
+
+                {% if tab_session.role == "owner" %}
+
+                    Owner Panel
+
+                {% elif tab_session.role == "customer" %}
+
+                    Customer Panel
+
+                {% elif tab_session.role == "admin" %}
+
+                    Admin Panel
+
+                {% else %}
+
+                    User Panel
+
+                {% endif %}
+
+            </span>
+
+        </div>
+
+
+        <!-- CLOSE -->
+
+        <button
+            type="button"
+            id="sidebarClose"
+            class="sidebar-close-btn"
+            aria-label="Close sidebar"
+            title="Close Menu">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="sidebar-divider"></div>
+
+
+
+    <!-- =====================================================
+         CUSTOMER SIDEBAR
+    ====================================================== -->
+
+    {% if tab_session.role == "customer" %}
+
+    <ul class="nav flex-column sidebar-nav">
+
+
+        <!-- DASHBOARD -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'customer_dashboard' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-grid"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- VEHICLES -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'vehicles' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-car-front"></i>
+
+                <span>
+                    Vehicles
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- MY BOOKINGS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'my_bookings' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-calendar-check"></i>
+
+                <span>
+                    My Bookings
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- PAYMENTS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'my_payments' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-credit-card"></i>
+
+                <span>
+                    Payments
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- REVIEWS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'my_reviews' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-star"></i>
+
+                <span>
+                    Reviews
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- DOCUMENTS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'customer_documents' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-file-earmark-text"></i>
+
+                <span>
+                    Documents
+                </span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+
+
+    <!-- =====================================================
+         OWNER SIDEBAR
+    ====================================================== -->
+
+    {% elif tab_session.role == "owner" %}
+
+    <ul class="nav flex-column sidebar-nav">
+
+
+        <!-- DASHBOARD -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'owner_dashboard' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-grid"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- MY VEHICLES -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'owner_vehicles' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-car-front"></i>
+
+                <span>
+                    My Vehicles
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- ADD VEHICLE -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'add_vehicle' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-plus-circle"></i>
+
+                <span>
+                    Add Vehicle
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'notifications' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-bell"></i>
+
+                <span>
+                    Notifications
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- MANAGE BOOKINGS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'owner_bookings' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-calendar-check"></i>
+
+                <span>
+                    Manage Bookings
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- PAYMENTS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'owner_payments' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-credit-card"></i>
+
+                <span>
+                    Payments
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- REVIEWS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'owner_reviews' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-star"></i>
+
+                <span>
+                    Reviews
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- PROFILE -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'my_owner_profile' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-person-circle"></i>
+
+                <span>
+                    Profile
+                </span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+
+
+    <!-- =====================================================
+         ADMIN SIDEBAR
+    ====================================================== -->
+
+    {% elif tab_session.role == "admin" %}
+
+    <ul class="nav flex-column sidebar-nav">
+
+
+        <!-- DASHBOARD -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'admin_dashboard' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-speedometer2"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- USERS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'admin_users' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-people"></i>
+
+                <span>
+                    Users
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- VEHICLES -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'admin_vehicles' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-car-front"></i>
+
+                <span>
+                    Vehicles
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- PAYMENTS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'admin_payments' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-credit-card"></i>
+
+                <span>
+                    Payments
+                </span>
+
+            </a>
+
+        </li>
+
+
+        <!-- ANALYTICS -->
+
+        <li class="nav-item">
+
+            <a
+                href="{% url 'admin_analytics' %}?sid={{ sid }}"
+                class="nav-link sidebar-link">
+
+                <i class="bi bi-bar-chart"></i>
+
+                <span>
+                    Analytics
+                </span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+    {% endif %}
+
+
+
+    <!-- =====================================================
+         LOGOUT
+    ====================================================== -->
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-divider"></div>
+
+        <a
+            href="{% url 'logout' %}?sid={{ sid }}"
+            class="sidebar-logout sidebar-link">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+</aside>

@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}
+Customer Documents
+{% endblock %}
+
+{% block content %}
+
+{% if success %}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong>
+        {{ success_message }}
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+        ></button>
+    </div>
+{% endif %}
+
+<div class="container py-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                Customer Documents
+            </h2>
+
+            <p class="text-muted mb-0">
+                Review customer Aadhaar and Driving License
+            </p>
+        </div>
+
+        <a
+            href="/owner/bookings/?sid={{ sid }}"
+            class="btn btn-secondary"
+        >
+            Back to Bookings
+        </a>
+
+    </div>
+
+
+    <!-- Error -->
+
+    {% if error %}
+
+        <div class="alert alert-warning">
+            {{ error }}
+        </div>
+
+
+    <!-- Documents -->
+
+    {% elif documents %}
+
+        <div class="row g-4">
+
+            <!-- Aadhaar -->
+
+            <div class="col-md-6">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header fw-bold">
+                        Aadhaar Card
+                    </div>
+
+                    <div class="card-body text-center">
+
+                        {% if documents.aadhaar_image %}
+
+                            <img
+                                src="{{ documents.aadhaar_image }}"
+                                class="img-fluid rounded"
+                                style="
+                                    max-height: 500px;
+                                    max-width: 100%;
+                                    object-fit: contain;
+                                "
+                                alt="Customer Aadhaar"
+                            >
+
+                            <div class="mt-3">
+
+                                <a
+                                    href="{{ documents.aadhaar_image }}"
+                                    target="_blank"
+                                    class="btn btn-primary"
+                                >
+                                    View Aadhaar
+                                </a>
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="text-muted">
+                                Aadhaar not uploaded.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Driving License -->
+
+            <div class="col-md-6">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header fw-bold">
+                        Driving License
+                    </div>
+
+                    <div class="card-body text-center">
+
+                        {% if documents.driving_license_image %}
+
+                            <img
+                                src="{{ documents.driving_license_image }}"
+                                class="img-fluid rounded"
+                                style="
+                                    max-height: 500px;
+                                    max-width: 100%;
+                                    object-fit: contain;
+                                "
+                                alt="Customer Driving License"
+                            >
+
+                            <div class="mt-3">
+
+                                <a
+                                    href="{{ documents.driving_license_image }}"
+                                    target="_blank"
+                                    class="btn btn-primary"
+                                >
+                                    View Driving License
+                                </a>
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="text-muted">
+                                Driving License not uploaded.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Verification Status -->
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body">
+
+                <h5 class="fw-bold">
+                    Verification Status
+                </h5>
+
+                <p class="mb-0">
+
+                    Status:
+
+                    {% if documents.status == "verified" %}
+
+                        <span class="badge bg-success">
+                            Verified
+                        </span>
+
+                    {% elif documents.status == "rejected" %}
+
+                        <span class="badge bg-danger">
+                            Rejected
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            Pending Verification
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Verify Documents -->
+
+        {% if documents.status != "verified" %}
+
+            <div class="text-center mt-4">
+
+<form
+    method="POST"
+    action="/owner/documents/verify/{{ documents.user_id }}/?sid={{ sid }}"
+>
+    {% csrf_token %}
+
+    <button
+        type="submit"
+        class="btn btn-success btn-lg"
+    >
+        Verify Customer Documents
+    </button>
+
+</form>
+
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="alert alert-info">
+            No customer documents found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

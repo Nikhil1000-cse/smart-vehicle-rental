@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ========================= -->
+    <!-- Header -->
+    <!-- ========================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Customer Dashboard
+            </h2>
+
+            {% if full_name %}
+
+                <p class="text-muted mb-0">
+                    Welcome back, {{ full_name }}
+                </p>
+
+            {% else %}
+
+                <p class="text-muted mb-0">
+                    Welcome back, Customer
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <a href="{% url 'vehicles' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-car-front"></i>
+            Browse Vehicles
+
+        </a>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- Error Message -->
+    <!-- ========================= -->
+
+    {% if error %}
+
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- ========================= -->
+    <!-- Booking Statistics -->
+    <!-- ========================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Total Bookings -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Total Bookings
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ dashboard.total_bookings|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-primary">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending Bookings -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Pending
+                            </p>
+
+                            <h2 class="fw-bold text-warning mb-0">
+
+                                {{ dashboard.pending|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-warning">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Accepted Bookings -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Accepted
+                            </p>
+
+                            <h2 class="fw-bold text-success mb-0">
+
+                                {{ dashboard.accepted|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-success">
+
+                            <i class="bi bi-check-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cancelled Bookings -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Cancelled
+                            </p>
+
+                            <h2 class="fw-bold text-danger mb-0">
+
+                                {{ dashboard.cancelled|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-danger">
+
+                            <i class="bi bi-x-circle"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- Quick Actions -->
+    <!-- ========================= -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Quick Actions
+            </h4>
+
+
+            <div class="row g-3">
+
+
+                <!-- Browse Vehicles -->
+
+                <div class="col-md-4">
+
+                    <a href="{% url 'vehicles' %}"
+                       class="btn btn-primary w-100">
+
+                        <i class="bi bi-search"></i>
+                        Browse Vehicles
+
+                    </a>
+
+                </div>
+
+
+                <!-- Payments -->
+
+                <div class="col-md-4">
+
+                    <a href="{% url 'my_payments' %}"
+                       class="btn btn-outline-primary w-100">
+
+                        <i class="bi bi-credit-card"></i>
+                        My Payments
+
+                    </a>
+
+                </div>
+
+
+                <!-- My Bookings -->
+
+                <div class="col-md-4">
+
+                    <a href="{% url 'my_bookings' %}"
+                       class="btn btn-outline-primary w-100">
+
+                        <i class="bi bi-calendar-check"></i>
+                        My Bookings
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

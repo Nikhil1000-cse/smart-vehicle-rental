@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Management{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Booking Management</h2>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h5 class="mb-0">All Bookings</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                    <tr>
+                        <th>#</th>
+                        <th>Customer</th>
+                        <th>Owner</th>
+                        <th>Vehicle</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Action</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for booking in bookings %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ booking.customer_id }}</td>
+
+                        <td>{{ booking.owner_id }}</td>
+
+                        <td>{{ booking.vehicle_id }}</td>
+
+                        <td>{{ booking.start_date }}</td>
+
+                        <td>{{ booking.end_date }}</td>
+
+                        <td>₹{{ booking.total_price }}</td>
+
+                        <td>
+
+                            {% if booking.status == "Pending" %}
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif booking.status == "Accepted" %}
+                                <span class="badge bg-success">
+                                    Accepted
+                                </span>
+
+                            {% elif booking.status == "Rejected" %}
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% elif booking.status == "Cancelled" %}
+                                <span class="badge bg-secondary">
+                                    Cancelled
+                                </span>
+
+                            {% elif booking.status == "Ongoing" %}
+                                <span class="badge bg-primary">
+                                    Ongoing
+                                </span>
+
+                            {% elif booking.status == "Completed" %}
+                                <span class="badge bg-dark">
+                                    Completed
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-info">
+                                    {{ booking.status }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if booking.payment_status == "Paid" %}
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+
+                            {% elif booking.payment_status == "Pending" %}
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ booking.payment_status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'admin_booking_details' booking.id %}"
+                               class="btn btn-sm btn-primary">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="10" class="text-center">
+
+                            No bookings found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

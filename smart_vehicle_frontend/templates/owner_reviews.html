@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% block title %}Owner Reviews{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            Customer Reviews
+        </h2>
+
+        <p class="text-muted mb-0">
+            See what customers are saying about your vehicles
+        </p>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Total Reviews -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Total Reviews
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ total_reviews|default:0 }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-1 text-primary">
+
+                            <i class="bi bi-chat-square-text"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Average Rating -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Average Rating
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ average_rating|default:0 }}
+
+                                <span class="fs-5 text-muted">
+                                    / 5
+                                </span>
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-1 text-warning">
+
+                            <i class="bi bi-star-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REVIEWS -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex
+                        justify-content-between
+                        align-items-center
+                        mb-4">
+
+                <h4 class="fw-bold mb-0">
+
+                    <i class="bi bi-star me-2"></i>
+                    Reviews
+
+                </h4>
+
+                <span class="badge bg-primary">
+
+                    {{ total_reviews|default:0 }}
+                    Review{{ total_reviews|pluralize }}
+
+                </span>
+
+            </div>
+
+
+            {% if reviews %}
+
+                <div class="row g-4">
+
+                    {% for review in reviews %}
+
+                    <div class="col-lg-6">
+
+                        <div class="border rounded-4 p-4 h-100">
+
+
+                            <!-- Vehicle -->
+
+                            <div class="d-flex
+                                        justify-content-between
+                                        align-items-start
+                                        mb-3">
+
+                                <div>
+
+                                    <small class="text-muted">
+                                        Vehicle
+                                    </small>
+
+                                    <h5 class="fw-bold mb-0">
+
+                                        {{ review.vehicle_brand }}
+                                        {{ review.vehicle_model }}
+
+                                    </h5>
+
+                                </div>
+
+
+                                <!-- Rating -->
+
+                                <div class="text-warning">
+
+                                    {% if review.rating >= 1 %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+
+                                    {% if review.rating >= 2 %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+
+                                    {% if review.rating >= 3 %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+
+                                    {% if review.rating >= 4 %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+
+                                    {% if review.rating >= 5 %}
+                                        <i class="bi bi-star-fill"></i>
+                                    {% else %}
+                                        <i class="bi bi-star"></i>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Review -->
+
+                            <p class="mb-3">
+
+                                {{ review.review }}
+
+                            </p>
+
+
+                            <hr>
+
+
+                            <div class="d-flex
+                                        justify-content-between
+                                        align-items-center">
+
+                                <small class="text-muted">
+
+                                    Customer:
+                                    {{ review.customer_id }}
+
+                                </small>
+
+
+                                <span class="badge bg-light text-dark">
+
+                                    {{ review.rating }}/5
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="text-center py-5">
+
+                    <div class="fs-1 text-muted mb-3">
+
+                        <i class="bi bi-star"></i>
+
+                    </div>
+
+                    <h4>
+                        No Reviews Yet
+                    </h4>
+
+                    <p class="text-muted mb-0">
+
+                        Reviews from customers who complete
+                        bookings with your vehicles will
+                        appear here.
+
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ owner.full_name }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- ===================================================== -->
+    <!-- OWNER COVER IMAGE -->
+    <!-- ===================================================== -->
+
+    <div class="owner-cover mb-4">
+
+        {% if owner.cover_image %}
+
+                <img
+                    src="http://127.0.0.1:8000/{{ owner.cover_image }}"
+                    class="img-fluid rounded shadow-sm"
+                    style="
+                        height:300px;
+                        width:100%;
+                        object-fit:cover;
+                    "
+                    alt="{{ owner.full_name }} cover image"
+                    onerror="
+                        this.onerror=null;
+                        this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200';
+                    "
+                >
+
+            {% else %}
+
+                <img
+                    src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200"
+                    class="img-fluid rounded shadow-sm"
+                    style="
+                        height:300px;
+                        width:100%;
+                        object-fit:cover;
+                    "
+                    alt="Default cover"
+                >
+
+            {% endif %}
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- OWNER PROFILE -->
+    <!-- ===================================================== -->
+
+    <div class="text-center mt-4">
+
+        {% if owner.profile_image %}
+
+            <img
+                src="http://127.0.0.1:8000/{{ owner.profile_image }}"
+                class="rounded-circle shadow"
+                style="
+                    width:150px;
+                    height:150px;
+                    object-fit:cover;
+                "
+                alt="{{ owner.full_name }} profile image"
+                onerror="
+                    this.onerror=null;
+                    this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+                "
+            >
+
+        {% else %}
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                class="rounded-circle shadow"
+                style="
+                    width:150px;
+                    height:150px;
+                    object-fit:cover;
+                "
+                alt="Default profile"
+            >
+
+        {% endif %}
+
+        <!-- OWNER NAME -->
+
+        <h2 class="mt-3">
+
+            {{ owner.full_name }}
+
+        </h2>
+
+
+        <!-- OWNER CITY -->
+
+        {% if owner.city %}
+
+            <p class="text-muted">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+                {{ owner.city }}
+
+            </p>
+
+        {% endif %}
+
+
+        <!-- OWNER ABOUT -->
+
+        {% if owner.about %}
+
+            <p class="mx-auto"
+               style="max-width: 700px;">
+
+                {{ owner.about }}
+
+            </p>
+
+        {% endif %}
+
+
+        <!-- OWNER RATING -->
+
+        <h5>
+
+            ⭐ {{ owner.rating|default:"0" }}
+
+        </h5>
+
+    </div>
+
+
+    <hr class="my-5">
+
+    <!-- VEHICLES -->
+
+    <h3 class="mb-4">
+
+        <i class="bi bi-car-front-fill text-primary"></i>
+
+        Vehicles
+
+    </h3>
+
+
+    <div class="row">
+
+        {% for vehicle in vehicles %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card shadow-sm h-100 border-0">
+
+
+                <!-- ========================================= -->
+                <!-- VEHICLE IMAGE -->
+                <!-- ========================================= -->
+
+                {% if vehicle.images %}
+
+                    {% if vehicle.images %}
+
+                        <img
+                            src="http://127.0.0.1:8000/{{ vehicle.images.0 }}"
+                            class="card-img-top"
+                            style="
+                                height:220px;
+                                object-fit:cover;
+                            "
+                            alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                            onerror="
+                                this.onerror=null;
+                                this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800';
+                            "
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+                            class="card-img-top"
+                            style="
+                                height:220px;
+                                object-fit:cover;
+                            "
+                            alt="No vehicle image"
+                        >
+
+                    {% endif %}
+                {% else %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+                        class="card-img-top"
+                        style="
+                            height: 220px;
+                            object-fit: cover;
+                        "
+                        alt="No vehicle image available"
+                    >
+
+                {% endif %}
+
+
+                <!-- ========================================= -->
+                <!-- VEHICLE INFORMATION -->
+                <!-- ========================================= -->
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title">
+
+                        {{ vehicle.brand }}
+
+                        {{ vehicle.model }}
+
+                    </h5>
+
+
+                    {% if vehicle.price_per_day %}
+
+                        <p class="card-text">
+
+                            <strong>
+
+                                ₹{{ vehicle.price_per_day }}
+
+                            </strong>
+
+                            /day
+
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- ===================================== -->
+                    <!-- VIEW DETAILS -->
+                    <!-- ===================================== -->
+
+                    <a
+                        href="{% url 'vehicle_details' vehicle.id %}"
+                        class="btn btn-primary w-100 mt-auto"
+                    >
+
+                        <i class="bi bi-eye"></i>
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <!-- =============================================== -->
+        <!-- NO VEHICLES -->
+        <!-- =============================================== -->
+
+        <div class="col-12">
+
+            <div class="alert alert-warning">
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                No vehicles available.
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block title %}Smart Vehicle Rental{% endblock %}
+
+{% block content %}
+
+<!-- ===========================================
+            HERO SECTION
+=========================================== -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="hero-badge">
+
+                    🚗 Trusted Vehicle Rental Platform
+
+                </span>
+
+                <h1 class="hero-title">
+
+                    Find Your Perfect Ride
+
+                    <span class="text-primary">
+
+                        Anytime,
+
+                    </span>
+
+                    Anywhere
+
+                </h1>
+
+                <p class="hero-text">
+
+                    Choose from verified cars, bikes and SUVs
+                    from trusted vehicle owners in your city.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="{% url 'vehicles' %}?sid={{ sid }}"
+                        class="btn btn-primary btn-lg rounded-pill px-4">
+
+                        Explore Vehicles
+
+                    </a>
+
+                    {% if not tab_session %}
+
+                    <a
+                        href="{% url 'register' %}"
+                        class="btn btn-outline-dark btn-lg rounded-pill px-4">
+
+                        Become Owner
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <img
+                    src="https://images.pexels.com/photos/164634/pexels-photo-164634.jpeg"
+                    class="img-fluid hero-image">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================
+POPULAR OWNERS
+======================================= -->
+
+<section class="owners-section">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-tag">
+
+Trusted Partners
+
+</span>
+
+<h2 class="section-title">
+
+{% if selected_city %}
+
+Top Vehicle Owners in {{ selected_city }}
+
+{% else %}
+
+Popular Vehicle Owners
+
+{% endif %}
+
+</h2>
+
+<p class="section-subtitle">
+
+Rent from verified owners with excellent customer ratings.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+{% for owner in owners %}
+
+<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6">
+
+<div class="owner-card">
+
+<!-- ================= COVER IMAGE ================= -->
+
+<div class="owner-banner">
+
+{% if owner.cover_image %}
+
+<img
+src="http://127.0.0.1:8000/{{ owner.cover_image }}"
+class="owner-banner-img">
+
+{% else %}
+
+<img
+src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200"
+class="owner-banner-img">
+
+{% endif %}
+
+</div>
+
+<!-- ================= PROFILE ================= -->
+
+<div class="owner-profile">
+
+{% if owner.profile_image %}
+
+<img
+src="http://127.0.0.1:8000/{{ owner.profile_image }}"
+class="owner-avatar">
+
+{% else %}
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+class="owner-avatar">
+
+{% endif %}
+
+<h4>
+
+{{ owner.full_name }}
+
+</h4>
+
+<!-- CITY -->
+
+<p class="text-muted mb-1">
+
+<i class="bi bi-geo-alt-fill"></i>
+
+{{ owner.city }}
+
+</p>
+
+<!-- RATING -->
+
+<div class="owner-rating">
+
+<i class="bi bi-star-fill text-warning"></i>
+<i class="bi bi-star-fill text-warning"></i>
+<i class="bi bi-star-fill text-warning"></i>
+<i class="bi bi-star-fill text-warning"></i>
+<i class="bi bi-star-fill text-warning"></i>
+
+<span>
+
+{{ owner.rating|default:"4.8" }}
+
+</span>
+
+</div>
+
+<!-- ABOUT -->
+
+<p class="small text-muted">
+
+{{ owner.about|default:"Trusted Vehicle Owner" }}
+
+</p>
+
+{% if tab_session %}
+
+    {% if owner.id %}
+
+        <a
+            href="{% url 'owner_garage' owner.id %}?sid={{ sid }}"
+            class="btn btn-primary rounded-pill px-4">
+
+            View Garage
+
+        </a>
+
+    {% else %}
+
+        <button
+            class="btn btn-secondary rounded-pill px-4"
+            disabled>
+
+            Garage Unavailable
+
+        </button>
+
+    {% endif %}
+
+{% else %}
+
+    <a
+        href="{% url 'login' %}?sid={{ sid }}"
+        class="btn btn-primary rounded-pill px-4">
+
+        Login to View
+
+    </a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+<div class="alert alert-warning text-center">
+
+No owners available in this city.
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =======================================
+FEATURES
+======================================= -->
+
+<div class="container py-5">
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card shadow p-4 h-100">
+
+<h3>🚗 Wide Collection</h3>
+
+<p>
+
+Cars, Bikes and SUVs available across multiple cities.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow p-4 h-100">
+
+<h3>💳 Secure Payment</h3>
+
+<p>
+
+Safe online payments with booking confirmation.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow p-4 h-100">
+
+<h3>⭐ Verified Owners</h3>
+
+<p>
+
+Every vehicle is verified before listing.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

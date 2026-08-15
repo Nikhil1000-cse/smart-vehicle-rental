@@ -1,0 +1,533 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+User Management
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- =====================================================
+         PAGE HEADING
+    ====================================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold mb-0">
+            User Management
+        </h2>
+
+    </div>
+
+
+    <!-- =====================================================
+         ERROR FROM API
+    ====================================================== -->
+
+    {% if error %}
+
+        <div
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert"
+        >
+
+            {{ error }}
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            ></button>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         STATISTICS
+    ====================================================== -->
+
+    <div class="row mb-4">
+
+        <!-- TOTAL USERS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Total Users
+                    </h6>
+
+                    <h2 class="fw-bold">
+                        {{ total_users }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMERS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Customers
+                    </h6>
+
+                    <h2 class="fw-bold text-primary">
+                        {{ customers }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OWNERS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Owners
+                    </h6>
+
+                    <h2 class="fw-bold text-success">
+                        {{ owners }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMINS -->
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+                        Admins
+                    </h6>
+
+                    <h2 class="fw-bold text-danger">
+                        {{ admins }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SEARCH & FILTERS
+    ====================================================== -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <!-- KEEP TAB SESSION -->
+
+                <input
+                    type="hidden"
+                    name="sid"
+                    value="{{ sid }}"
+                >
+
+                <div class="row g-3">
+
+                    <!-- SEARCH -->
+
+                    <div class="col-md-6">
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="search"
+                            placeholder="Search by name or email..."
+                            value="{{ search }}"
+                        >
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="col-md-4">
+
+                        <select
+                            class="form-select"
+                            name="role"
+                        >
+
+                            <option value="">
+                                All Roles
+                            </option>
+
+
+                            <option
+                                value="customer"
+                                {% if selected_role == "customer" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Customer
+                            </option>
+
+
+                            <option
+                                value="owner"
+                                {% if selected_role == "owner" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Owner
+                            </option>
+
+
+                            <option
+                                value="admin"
+                                {% if selected_role == "admin" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Admin
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="col-md-2 d-grid">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="bi bi-search"></i>
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         USER TABLE
+    ====================================================== -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover align-middle"
+                >
+
+                    <!-- TABLE HEADER -->
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th width="240">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- TABLE BODY -->
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <!-- NAME -->
+
+                            <td>
+
+                                <strong>
+                                    {{ user.full_name|default:"N/A" }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- EMAIL -->
+
+                            <td>
+
+                                {{ user.email|default:"N/A" }}
+
+                            </td>
+
+
+                            <!-- ROLE -->
+
+                            <td>
+
+                                {% if user.role == "admin" %}
+
+                                    <span class="badge bg-danger">
+                                        Admin
+                                    </span>
+
+                                {% elif user.role == "owner" %}
+
+                                    <span class="badge bg-success">
+                                        Owner
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-primary">
+                                        Customer
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- =================================================
+                                 ACTIONS
+                            ================================================== -->
+
+                            <td>
+
+                                <!-- ================================
+                                     VIEW
+                                ================================= -->
+
+                                <a
+                                    href="{% url 'admin_user_details' user.id %}?sid={{ sid }}"
+                                    class="btn btn-info btn-sm"
+                                    title="View user details"
+                                >
+
+                                    <i class="bi bi-eye"></i>
+
+                                    View
+
+                                </a>
+
+
+                                <!-- ================================
+                                     DELETE
+                                ================================= -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_admin_user' user.id %}?sid={{ sid }}"
+                                    class="d-inline"
+                                    onsubmit="return confirm('Are you sure you want to permanently delete this user?');"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        title="Delete user"
+                                    >
+
+                                        <i class="bi bi-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <!-- NO USERS -->
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="text-center text-muted py-5"
+                            >
+
+                                <i
+                                    class="bi bi-people fs-1"
+                                ></i>
+
+                                <div class="mt-2">
+
+                                    No users found.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+
+                <!-- =================================================
+                     PAGINATION
+                ================================================== -->
+
+                {% if total_pages > 1 %}
+
+                <nav class="mt-4">
+
+                    <ul class="pagination justify-content-center">
+
+
+                        <!-- PREVIOUS -->
+
+                        {% if current_page > 1 %}
+
+                        <li class="page-item">
+
+                            <a
+                                class="page-link"
+                                href="?page={{ current_page|add:'-1' }}&search={{ search }}&role={{ selected_role }}&sid={{ sid }}"
+                            >
+
+                                Previous
+
+                            </a>
+
+                        </li>
+
+                        {% endif %}
+
+
+                        <!-- PAGE NUMBERS -->
+
+                        {% for i in ""|center:total_pages %}
+
+                        <li
+                            class="page-item
+                            {% if forloop.counter == current_page %}
+                                active
+                            {% endif %}"
+                        >
+
+                            <a
+                                class="page-link"
+                                href="?page={{ forloop.counter }}&search={{ search }}&role={{ selected_role }}&sid={{ sid }}"
+                            >
+
+                                {{ forloop.counter }}
+
+                            </a>
+
+                        </li>
+
+                        {% endfor %}
+
+
+                        <!-- NEXT -->
+
+                        {% if current_page < total_pages %}
+
+                        <li class="page-item">
+
+                            <a
+                                class="page-link"
+                                href="?page={{ current_page|add:'1' }}&search={{ search }}&role={{ selected_role }}&sid={{ sid }}"
+                            >
+
+                                Next
+
+                            </a>
+
+                        </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </nav>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

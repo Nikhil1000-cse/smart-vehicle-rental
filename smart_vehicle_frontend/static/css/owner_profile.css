@@ -1,0 +1,461 @@
+body{
+    background:#f5f7fb;
+}
+
+/* =====================================================
+                OWNER PROFILE
+===================================================== */
+
+.owner-cover{
+    position:relative;
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    border-radius:22px;
+    margin-bottom:5;
+    background:#f3f5f9;
+}
+
+.owner-cover img{
+    width:100%;
+    height: 300px;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+/* Cover Camera */
+
+.cover-camera{
+    position:absolute;
+    right:25px;
+    bottom:25px;
+
+    width:56px;
+    height:56px;
+
+    border-radius:50%;
+    background:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+
+    transition:.3s;
+}
+
+.cover-camera:hover{
+    transform:scale(1.08);
+}
+
+/* ===================================================== */
+
+.owner-profile-box{
+
+    background:#fff;
+
+    border-radius:0 0 22px 22px;
+
+    padding:0 45px 45px;
+
+    margin-top:0;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+    position:relative;
+}
+
+/* ===================================================== */
+
+.profile-wrapper{
+
+    position:absolute;
+
+    left:45px;
+
+    top:-95px;
+
+    display:inline-block;
+}
+
+/* ===================================================== */
+
+.owner-avatar{
+
+    width:185px;
+    height:185px;
+
+    border-radius:50%;
+
+    border:7px solid #fff;
+
+    object-fit:cover;
+
+    background:#fff;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.15);
+}
+
+/* Camera */
+
+.profile-camera{
+
+    position:absolute;
+
+    right:10px;
+    bottom:15px;
+
+    width:46px;
+    height:46px;
+
+    background:#0d6efd;
+
+    color:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.20);
+
+    transition:.3s;
+}
+
+.profile-camera:hover{
+    transform:scale(1.1);
+}
+
+/* ===================================================== */
+
+.owner-info{
+
+    margin-left:240px;
+
+    padding-top:35px;
+}
+
+.owner-name{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#202124;
+
+    margin-bottom:5px;
+}
+
+.owner-location{
+
+    color:#6c757d;
+
+    font-size:18px;
+
+    margin-bottom:15px;
+}
+
+.owner-rating{
+
+    color:#FFC107;
+
+    font-size:20px;
+
+    margin-bottom:18px;
+}
+
+.owner-about{
+
+    max-width:620px;
+
+    color:#666;
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+/* ===================================================== */
+
+.edit-profile-btn{
+
+    border-radius:10px;
+
+    padding:11px 22px;
+
+    font-weight:600;
+}
+
+/* =====================================================
+                    STATS
+===================================================== */
+
+.stats-card{
+
+    background:#fff;
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.stats-card:hover{
+
+    transform:translateY(-6px);
+}
+
+.stats-card h2{
+
+    font-size:40px;
+
+    font-weight:700;
+
+    color:#0d6efd;
+}
+
+.stats-card p{
+
+    margin-top:10px;
+
+    color:#6c757d;
+
+    font-weight:500;
+}
+
+/* =====================================================
+                    VEHICLES
+===================================================== */
+
+.vehicle-section{
+
+    margin-top:70px;
+}
+
+.vehicle-title{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+}
+
+.vehicle-card{
+
+    border:none;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+}
+
+.vehicle-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 45px rgba(0,0,0,.15);
+}
+
+.vehicle-image{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+}
+
+.vehicle-card .badge{
+
+    font-size:12px;
+
+    padding:8px 12px;
+
+    margin-right:5px;
+}
+
+.vehicle-card .btn{
+
+    border-radius:30px;
+}
+
+/* =====================================================
+                    REVIEWS
+===================================================== */
+
+.review-summary{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.review-summary h1{
+
+    font-size:70px;
+
+    color:#0d6efd;
+
+    font-weight:700;
+}
+
+.review-avatar{
+
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.review-card{
+
+    background:#fff;
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.review-stars{
+
+    color:#FFC107;
+
+    font-size:18px;
+}
+
+.review-user{
+
+    font-weight:600;
+
+    margin-top:12px;
+}
+
+/* =====================================================
+                    SIDEBAR
+===================================================== */
+
+.owner-sidebar{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.08);
+
+    position:sticky;
+
+    top:95px;
+}
+
+.owner-sidebar h5{
+
+    font-weight:700;
+
+    margin-bottom:20px;
+}
+
+.owner-sidebar .btn{
+
+    width:100%;
+
+    border-radius:30px;
+
+    margin-bottom:12px;
+}
+
+/* =====================================================
+                    RESPONSIVE
+===================================================== */
+
+@media(max-width:991px){
+
+.owner-cover{
+
+height:260px;
+
+}
+
+.profile-wrapper{
+
+position:relative;
+
+left:0;
+
+top:-70px;
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.owner-info{
+
+margin-left:0;
+
+padding-top:0;
+
+text-align:center;
+
+}
+
+.owner-name{
+
+font-size:34px;
+
+}
+
+.owner-avatar{
+
+width:160px;
+
+height:160px;
+
+}
+
+.stats-card{
+
+margin-bottom:20px;
+
+}
+
+}

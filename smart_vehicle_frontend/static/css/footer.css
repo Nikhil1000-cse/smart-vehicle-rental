@@ -1,0 +1,339 @@
+/* =========================================================
+   URBAN DRIVE FOOTER
+========================================================= */
+
+.urban-footer {
+
+    background: #111827;
+
+    color: #d1d5db;
+
+    margin-top: 0;
+
+}
+
+
+/* =========================================================
+   FOOTER MAIN
+========================================================= */
+
+.urban-footer-main {
+
+    padding: 60px 0 45px;
+
+}
+
+
+/* =========================================================
+   FOOTER BRAND
+========================================================= */
+
+.footer-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    margin-bottom: 18px;
+
+}
+
+
+.footer-logo i {
+
+    color: #0d6efd;
+
+    font-size: 32px;
+
+}
+
+
+.footer-logo span span {
+
+    color: #0d6efd;
+
+}
+
+
+.footer-description {
+
+    max-width: 360px;
+
+    color: #9ca3af;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* =========================================================
+   SOCIAL ICONS
+========================================================= */
+
+.footer-social {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.footer-social a {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #1f2937;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+
+}
+
+
+.footer-social a:hover {
+
+    background: #0d6efd;
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================================================
+   FOOTER HEADINGS
+========================================================= */
+
+.footer-heading {
+
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* =========================================================
+   FOOTER LINKS
+========================================================= */
+
+.footer-links {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+
+}
+
+
+.footer-links li {
+
+    margin-bottom: 12px;
+
+}
+
+
+.footer-links a {
+
+    color: #9ca3af;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.footer-links a:hover {
+
+    color: #0d6efd;
+
+    padding-left: 4px;
+
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.footer-contact {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+
+}
+
+
+.footer-contact li {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 16px;
+
+    color: #9ca3af;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+.footer-contact i {
+
+    color: #0d6efd;
+
+    font-size: 16px;
+
+    margin-top: 2px;
+
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.urban-footer-bottom {
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    padding: 18px 0;
+
+}
+
+
+.footer-bottom-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.footer-bottom-content p {
+
+    color: #9ca3af;
+
+    font-size: 13px;
+
+}
+
+
+.footer-bottom-content strong {
+
+    color: #ffffff;
+
+}
+
+
+.footer-bottom-links {
+
+    display: flex;
+
+    gap: 24px;
+
+}
+
+
+.footer-bottom-links a {
+
+    color: #9ca3af;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+
+}
+
+
+.footer-bottom-links a:hover {
+
+    color: #0d6efd;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .urban-footer-main {
+
+        padding: 45px 0 30px;
+
+    }
+
+
+    .footer-bottom-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+
+    .footer-bottom-links {
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+
+    }
+
+}

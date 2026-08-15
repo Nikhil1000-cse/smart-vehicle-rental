@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="fw-bold mb-4">
+        Admin Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Total Customers</h6>
+                    <h2>{{ stats.customers }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Total Owners</h6>
+                    <h2>{{ stats.owners }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Vehicles</h6>
+                    <h2>{{ stats.vehicles }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Bookings</h6>
+                    <h2>{{ stats.bookings }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Pending Vehicles</h6>
+                    <h2>{{ stats.pending_vehicles }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Pending Bookings</h6>
+                    <h2>{{ stats.pending_bookings }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Reviews</h6>
+                    <h2>{{ stats.reviews }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6>Total Revenue</h6>
+                    <h2>${{ stats.revenue }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

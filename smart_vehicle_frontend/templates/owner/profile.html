@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+Owner Profile
+{% endblock %}
+
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/owner_profile.css' %}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-4">
+
+
+    <!-- =====================================================
+         COVER PHOTO
+    ====================================================== -->
+
+    <div class="owner-cover">
+
+        {% if owner.cover_image %}
+
+            <img
+                src="http://127.0.0.1:8000/{{ owner.cover_image }}"
+                alt="Owner Cover Photo"
+            >
+
+        {% else %}
+
+            <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600"
+                alt="Default Cover Photo"
+            >
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =====================================================
+         PROFILE INFORMATION
+    ====================================================== -->
+
+    <div class="owner-profile-box">
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="profile-wrapper">
+
+            {% if owner.profile_image %}
+
+                <img
+                    src="http://127.0.0.1:8000/{{ owner.profile_image }}"
+                    alt="{{ owner.full_name }}"
+                    class="owner-avatar"
+                >
+
+            {% else %}
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                    alt="Owner"
+                    class="owner-avatar"
+                >
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- OWNER CONTENT -->
+
+        <div
+            class="text-center"
+            style="padding-top: 35px;"
+        >
+
+
+            <!-- RATING -->
+
+            <div class="owner-rating">
+
+                ⭐⭐⭐⭐⭐
+
+                <span class="text-dark">
+
+                    {{ owner.rating|default:"4.8" }}
+
+                </span>
+
+                {% if owner.total_reviews %}
+
+                    <span class="text-muted">
+
+                        ({{ owner.total_reviews }} reviews)
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <p class="owner-location">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+                {{ owner.city|default:"Location not available" }}
+
+            </p>
+
+
+            <!-- ABOUT -->
+
+            <div class="owner-about mx-auto">
+
+                {% if owner.about %}
+
+                    {{ owner.about }}
+
+                {% else %}
+
+                    Premium vehicles available for
+                    comfortable and safe journeys.
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <h2 class="fw-bold mt-3">
+
+                {{ owner.full_name }}
+
+            </h2>
+
+
+            <!-- EMAIL -->
+
+            {% if owner.email %}
+
+                <p class="text-muted mb-1">
+
+                    <i class="bi bi-envelope"></i>
+
+                    {{ owner.email }}
+
+                </p>
+
+            {% endif %}
+
+
+            <!-- PHONE -->
+
+            {% if owner.phone %}
+
+                <p class="text-muted">
+
+                    <i class="bi bi-telephone"></i>
+
+                    {{ owner.phone }}
+
+                </p>
+
+            {% endif %}
+
+
+            <!-- =================================================
+                 EDIT PROFILE BUTTON
+            ================================================== -->
+
+            {% if is_owner %}
+
+                <div class="mt-4">
+
+                    <a
+                        href="{% url 'edit_owner_profile' %}?sid={{ sid }}"
+                        class="btn btn-primary rounded-pill px-4"
+                    >
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Profile
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- =====================================================
+             AVAILABLE VEHICLES
+        ====================================================== -->
+
+        <section
+            class="vehicle-section mt-5"
+            id="vehicles"
+        >
+
+
+            <div
+                class="d-flex justify-content-between
+                       align-items-center mb-4"
+            >
+
+                <h2 class="vehicle-title">
+
+                    <i
+                        class="bi bi-car-front-fill
+                               text-primary"
+                    ></i>
+
+                    Available Vehicles
+
+                </h2>
+
+
+                <span class="badge bg-primary fs-6">
+
+                    {{ vehicles|length }}
+
+                    Vehicle{{ vehicles|length|pluralize }}
+
+                </span>
+
+            </div>
+
+
+            <div class="row">
+
+
+                {% for vehicle in vehicles %}
+
+                <div
+                    class="col-xl-4 col-lg-4
+                           col-md-6 mb-4"
+                >
+
+                    <div
+                        class="card shadow border-0
+                               h-100 vehicle-card"
+                    >
+
+
+                        <!-- VEHICLE IMAGE -->
+
+                        {% if vehicle.images %}
+
+                            <img
+                                src="http://127.0.0.1:8000/{{ vehicle.images.0 }}"
+                                class="card-img-top vehicle-image"
+                                alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                            >
+
+                        {% else %}
+
+                            <img
+                                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200"
+                                class="card-img-top vehicle-image"
+                                alt="Vehicle"
+                            >
+
+                        {% endif %}
+
+
+                        <div class="card-body">
+
+
+                            <!-- VEHICLE NAME -->
+
+                            <h5 class="fw-bold">
+
+                                {{ vehicle.brand }}
+
+                                {{ vehicle.model }}
+
+                            </h5>
+
+
+                            <p class="text-muted mb-2">
+
+                                {{ vehicle.year }}
+
+                            </p>
+
+
+                            <!-- DETAILS -->
+
+                            <div class="mb-3">
+
+                                <span
+                                    class="badge
+                                           bg-light
+                                           text-dark"
+                                >
+
+                                    {{ vehicle.fuel_type }}
+
+                                </span>
+
+
+                                <span
+                                    class="badge
+                                           bg-light
+                                           text-dark"
+                                >
+
+                                    {{ vehicle.transmission }}
+
+                                </span>
+
+
+                                <span
+                                    class="badge
+                                           bg-light
+                                           text-dark"
+                                >
+
+                                    {{ vehicle.seating_capacity }}
+
+                                    Seats
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- PRICE -->
+
+                            <h4
+                                class="text-primary
+                                       fw-bold"
+                            >
+
+                                ₹{{ vehicle.rental_price|default:"0" }}
+
+                                <small
+                                    class="text-muted
+                                           fs-6"
+                                >
+
+                                    / day
+
+                                </small>
+
+                            </h4>
+
+
+                            <!-- RATING -->
+
+                            <div class="mb-3">
+
+                                ⭐⭐⭐⭐⭐
+
+                                <span>
+
+                                    {{ vehicle.rating|default:"4.8" }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- BUTTONS -->
+
+                            <div class="d-grid gap-2">
+
+
+                                <a
+                                    href="{% url 'vehicle_details' vehicle.id %}?sid={{ sid }}"
+                                    class="btn btn-primary"
+                                >
+
+                                    View Details
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% empty %}
+
+                <div class="col-12">
+
+                    <div
+                        class="alert alert-warning
+                               text-center"
+                    >
+
+                        No vehicles available.
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

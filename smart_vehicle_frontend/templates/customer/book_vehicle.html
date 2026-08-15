@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Vehicle{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="mb-4">
+
+                <a href="{% url 'vehicle_details' vehicle_id %}"
+                   class="text-decoration-none">
+                    ← Back to Vehicle
+                </a>
+
+            </div>
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold mb-1">
+                        Book Vehicle
+                    </h2>
+
+                    {% if vehicle %}
+
+                        <p class="text-muted mb-4">
+                            {{ vehicle.brand }}
+                            {{ vehicle.model }}
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if error %}
+
+                        <div class="alert alert-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if vehicle %}
+
+                    <div class="card bg-light border-0 mb-4">
+
+                        <div class="card-body">
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <small class="text-muted">
+                                        Vehicle
+                                    </small>
+
+                                    <h5>
+                                        {{ vehicle.brand }}
+                                        {{ vehicle.model }}
+                                    </h5>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <small class="text-muted">
+                                        Rental Price
+                                    </small>
+
+                                    <h5 class="text-success">
+                                        ₹{{ vehicle.rental_price }}/day
+                                    </h5>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Pickup Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="start_date"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Return Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="end_date"
+                                    class="form-control"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Coupon Code
+                                <span class="text-muted">
+                                    (optional)
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                name="coupon_code"
+                                class="form-control"
+                                placeholder="Enter coupon code">
+
+                        </div>
+
+
+                        {% if vehicle %}
+
+                        <div class="alert alert-info">
+
+                            <strong>Price:</strong>
+
+                            ₹{{ vehicle.rental_price }} per day
+
+                            <br>
+
+                            Final amount will be calculated
+                            after you submit the booking.
+
+                        </div>
+
+                        {% endif %}
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-success btn-lg w-100">
+
+                            Confirm Booking
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

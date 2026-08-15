@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Documents</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if document %}
+
+    <div class="card mb-4 shadow-sm">
+
+        <div class="card-body">
+
+            <h4>Verification Status</h4>
+
+            {% if document.status == "verified" %}
+                <span class="badge bg-success">Verified</span>
+
+            {% elif document.status == "pending" %}
+                <span class="badge bg-warning text-dark">Pending</span>
+
+            {% elif document.status == "rejected" %}
+                <span class="badge bg-danger">Rejected</span>
+
+            {% endif %}
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-6 text-center">
+
+                    <h5>Aadhaar Card</h5>
+
+                    <img
+                        src="{{ document.aadhaar_image }}"
+                        class="img-thumbnail mb-3"
+                        style="max-width:300px;"
+                        alt="Aadhaar Card"
+                    >
+
+                    <br>
+
+                   <a
+                        href="{{ document.aadhaar_image }}"
+                        target="_blank"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="bi bi-eye"></i>
+
+                        View Aadhaar
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-6 text-center">
+
+                    <h5>Driving License</h5>
+
+                    <img
+                        src="{{ document.driving_license_image }}"
+                        class="img-thumbnail mb-3"
+                        style="max-width:300px;"
+                        alt="Driving License"
+                    >
+
+                    <br>
+
+                    <a
+                        href="{{ document.driving_license_image }}"
+                        target="_blank"
+                        class="btn btn-success"
+                    >
+
+                        <i class="bi bi-eye"></i>
+
+                        View License
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <!-- Upload / Update Documents -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            {% if document %}
+                <h4>Update Documents</h4>
+            {% else %}
+                <h4>Upload Documents</h4>
+            {% endif %}
+
+            <form
+                method="POST"
+                enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {% if document %}
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="update">
+                {% else %}
+                    <input
+                        type="hidden"
+                        name="action"
+                        value="upload">
+                {% endif %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Aadhaar Card
+                    </label>
+
+                    <input
+                        type="file"
+                        name="aadhaar"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Driving License
+                    </label>
+
+                    <input
+                        type="file"
+                        name="driving_license"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                {% if document %}
+
+                    <button
+                        class="btn btn-warning">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Update Documents
+
+                    </button>
+
+                {% else %}
+
+                    <button
+                        class="btn btn-primary">
+
+                        <i class="bi bi-upload"></i>
+
+                        Upload Documents
+
+                    </button>
+
+                {% endif %}
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    {% if document %}
+
+    <div class="card mt-4 border-danger shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="text-danger">
+                Delete Documents
+            </h5>
+
+            <p class="text-muted">
+
+                Deleting your documents will prevent you from making
+                new bookings until you upload them again.
+
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="action"
+                            value="delete"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('Are you sure you want to delete your documents?')"
+                        >
+                        <i class="bi bi-trash"></i>
+                            Delete Documents
+                        </button>
+
+                </form>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

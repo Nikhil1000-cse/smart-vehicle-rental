@@ -1,0 +1,278 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Vehicle{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Add Vehicle</h2>
+            <p class="text-muted mb-0">
+                Register a new vehicle for rental
+            </p>
+        </div>
+
+        <a href="{% url 'owner_dashboard' %}"
+           class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Brand
+                        </label>
+
+                        <input
+                            type="text"
+                            name="brand"
+                            class="form-control"
+                            placeholder="BMW"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Model
+                        </label>
+
+                        <input
+                            type="text"
+                            name="model"
+                            class="form-control"
+                            placeholder="M5"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Year
+                        </label>
+
+                        <input
+                            type="number"
+                            name="year"
+                            class="form-control"
+                            placeholder="2026"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Fuel Type
+                        </label>
+
+                        <select
+                            name="fuel_type"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Fuel Type
+                            </option>
+
+                            <option value="petrol">
+                                Petrol
+                            </option>
+
+                            <option value="diesel">
+                                Diesel
+                            </option>
+
+                            <option value="electric">
+                                Electric
+                            </option>
+
+                            <option value="cng">
+                                CNG
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Transmission
+                        </label>
+
+                        <select
+                            name="transmission"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Transmission
+                            </option>
+
+                            <option value="manual">
+                                Manual
+                            </option>
+
+                            <option value="automatic">
+                                Automatic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Seating Capacity
+                        </label>
+
+                        <input
+                            type="number"
+                            name="seating_capacity"
+                            class="form-control"
+                            min="1"
+                            placeholder="5"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Mileage
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            name="mileage"
+                            class="form-control"
+                            placeholder="15.5"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Rental Price / Day
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.01"
+                            name="rental_price"
+                            class="form-control"
+                            placeholder="5000"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            class="form-control"
+                            placeholder="Jaipur"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-12 mb-4">
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Describe your vehicle..."
+                            required></textarea>
+
+                    </div>
+
+                </div>
+                
+                <div class="col-md-12 mb-4">
+
+                    <label class="form-label">
+                            Vehicle Images
+                    </label>
+
+                    <input
+                        type="file"
+                        name="images"
+                        class="form-control"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                        required
+                    >
+
+                    <small class="text-muted">
+                            You can select multiple vehicle photos.
+                    </small>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success btn-lg">
+
+                    Add Vehicle
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

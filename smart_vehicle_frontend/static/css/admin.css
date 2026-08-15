@@ -1,0 +1,160 @@
+/* ===========================
+   ADMIN PAGE
+=========================== */
+
+.admin-page{
+    padding:30px;
+    background:#f4f7fb;
+    min-height:100vh;
+}
+
+.page-title{
+    font-size:34px;
+    font-weight:700;
+    color:#212529;
+    margin-bottom:25px;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.admin-card{
+
+    background:#ffffff !important;
+
+    border:none !important;
+
+    border-radius:16px !important;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12) !important;
+
+    margin-bottom:25px;
+}
+
+.admin-card-header{
+
+    background:#0d6efd !important;
+
+    color:white !important;
+
+    padding:18px 25px;
+
+    font-size:20px;
+
+    font-weight:600;
+}
+
+.admin-card-body{
+
+    padding:25px;
+
+    background:white;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.admin-card thead{
+
+    background:#0d6efd !important;
+}
+
+.admin-card thead{
+
+    background:#0d6efd !important;
+}
+
+.admin-card thead th{
+
+    background:white !important;
+
+    color:#212529 !important;
+
+    border:none !important;
+
+    border-bottom:2px solid #dee2e6 !important;
+
+    padding:18px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    text-transform:none;
+}
+
+.admin-card tbody td{
+
+    padding:15px;
+
+    vertical-align:middle;
+}
+
+.admin-card tbody tr:hover{
+
+    background:#eef5ff;
+}
+
+/* Buttons */
+
+.admin-card .btn{
+
+    border-radius:8px;
+}
+
+
+/* ===============================
+   PAYMENT TABLE
+================================= */
+
+.payment-table-head th{
+    background:white !important;
+    color:#212529 !important;
+    font-weight:600;
+    font-size:16px;
+    border-bottom:2px solid #dee2e6;
+    padding:18px;
+}
+
+.table tbody td{
+    background:#ffffff;
+    color:#212529;
+    vertical-align:middle;
+    padding:18px;
+}
+
+.table-hover tbody tr:hover{
+    background:#ffffff;
+}
+
+.table{
+    margin-bottom:0;
+}
+
+.table th,
+.table td{
+    white-space:nowrap;
+}
+
+.payment-table-head th,
+.payment-table-head th *{
+    background:white !important;
+    color:#212529 !important;
+}
+
+thead th{
+    background:#ffffff !important;
+    color:#212529 !important;
+}
+
+thead tr{
+    background:#ffffff !important;
+}
+
+thead{
+    background:#ffffff !important;
+}

@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Booking Details</h2>
+
+        <a href="{% url 'admin_bookings' %}" class="btn btn-secondary">
+            Back
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h5 class="mb-0">Booking Information</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <strong>Booking ID</strong><br>
+                    {{ booking.id }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Vehicle ID</strong><br>
+                    {{ booking.vehicle_id }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Customer ID</strong><br>
+                    {{ booking.customer_id }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Owner ID</strong><br>
+                    {{ booking.owner_id }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Start Date</strong><br>
+                    {{ booking.start_date }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>End Date</strong><br>
+                    {{ booking.end_date }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Total Price</strong><br>
+                    ₹{{ booking.total_price }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Coupon</strong><br>
+
+                    {% if booking.coupon_code %}
+                        {{ booking.coupon_code }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Booking Status</strong><br>
+                    {{ booking.status }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Payment Status</strong><br>
+                    {{ booking.payment_status }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Refund Amount</strong><br>
+                    ₹{{ booking.refund_amount }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Refund Status</strong><br>
+                    {{ booking.refund_status }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Cancellation Reason</strong><br>
+
+                    {% if booking.cancellation_reason %}
+                        {{ booking.cancellation_reason }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Cancelled By</strong><br>
+
+                    {% if booking.cancelled_by %}
+                        {{ booking.cancelled_by }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Created At</strong><br>
+                    {{ booking.created_at }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h5 class="mb-0">Update Booking Status</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post"
+                  action="{% url 'admin_update_booking_status' booking.id %}">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <select
+                            name="status"
+                            class="form-select">
+
+                            <option value="Pending">Pending</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Ongoing">Ongoing</option>
+                            <option value="Completed">Completed</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <button
+                            type="submit"
+                            class="btn btn-success">
+
+                            Update Status
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card border-danger">
+
+        <div class="card-header bg-danger text-white">
+
+            Delete Booking
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                This action cannot be undone.
+            </p>
+
+            <form method="post"
+                  action="{% url 'admin_delete_booking' booking.id %}">
+
+                {% csrf_token %}
+
+                <button
+                    class="btn btn-danger">
+
+                    Delete Booking
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

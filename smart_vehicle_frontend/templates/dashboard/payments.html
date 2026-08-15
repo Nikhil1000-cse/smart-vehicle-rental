@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Management{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid admin-page">
+
+    <!-- Page Title -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h5 style="color:black;font-size:35px;">
+            Payments
+        </h5    >
+
+    </div>
+
+
+    <!-- Card -->
+
+    <div class="admin-card">
+
+        <!-- Card Header -->
+
+        <div class="admin-card-header">
+
+            All Payments
+
+        </div>
+
+        <!-- Card Body -->
+
+        <div class="admin-card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Transaction ID</th>
+
+                            <th>Customer</th>
+
+                            <th>Booking</th>
+
+                            <th>Amount</th>
+
+                            <th>Method</th>
+
+                            <th>Payment Status</th>
+
+                            <th>Refund</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for payment in payments %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ payment.transaction_id }}</td>
+
+                            <td>{{ payment.customer_id }}</td>
+
+                            <td>{{ payment.booking_id }}</td>
+
+                            <td>₹{{ payment.amount }}</td>
+
+                            <td>{{ payment.payment_method }}</td>
+
+                            <td>
+
+                                {% if payment.payment_status == "Paid" %}
+
+                                    <span class="badge bg-success">
+
+                                        Paid
+
+                                    </span>
+
+                                {% elif payment.payment_status == "Refunded" %}
+
+                                    <span class="badge bg-danger">
+
+                                        Refunded
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        {{ payment.payment_status }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ payment.refund_status }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'admin_payment_details' payment.id %}"
+                                   class="btn btn-primary btn-sm">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="9" class="text-center">
+
+                                No payments found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

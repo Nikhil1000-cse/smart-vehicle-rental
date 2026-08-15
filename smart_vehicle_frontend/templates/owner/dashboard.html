@@ -1,0 +1,372 @@
+{% extends 'base.html' %}
+
+{% block title %}Owner Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Owner Dashboard
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage your vehicles and bookings
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'add_vehicle' %}"
+            class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Add Vehicle
+
+        </a>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- TOTAL VEHICLES -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Total Vehicles
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ total_vehicles|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-primary">
+
+                            <i class="bi bi-car-front"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL BOOKINGS -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Total Bookings
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+
+                                {{ total_bookings|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-primary">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING BOOKINGS -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Pending
+                            </p>
+
+                            <h2 class="fw-bold text-warning mb-0">
+
+                                {{ pending_bookings|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-warning">
+
+                            <i class="bi bi-hourglass-split"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL REVENUE -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-2">
+                                Total Revenue
+                            </p>
+
+                            <h2 class="fw-bold text-success mb-0">
+
+                                ₹{{ total_revenue|default:0 }}
+
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-2 text-success">
+
+                            <i class="bi bi-currency-rupee"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOOKING STATUS -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Booking Status
+            </h4>
+
+
+            <div class="row g-3">
+
+
+                <!-- ACCEPTED -->
+
+                <div class="col-md-4">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <p class="text-muted mb-2">
+                            Accepted
+                        </p>
+
+                        <h3 class="text-success mb-0">
+
+                            {{ accepted_bookings|default:0 }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMPLETED -->
+
+                <div class="col-md-4">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <p class="text-muted mb-2">
+                            Completed
+                        </p>
+
+                        <h3 class="text-primary mb-0">
+
+                            {{ completed_bookings|default:0 }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CANCELLED -->
+
+                <div class="col-md-4">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <p class="text-muted mb-2">
+                            Cancelled
+                        </p>
+
+                        <h3 class="text-danger mb-0">
+
+                            {{ cancelled_bookings|default:0 }}
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Quick Actions
+            </h4>
+
+
+            <div class="row g-3">
+
+
+                <!-- MY VEHICLES -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <a
+                        href="{% url 'owner_vehicles' %}?sid={{ sid }}"
+                        class="btn btn-outline-primary w-100 py-3">
+
+                        <i class="bi bi-car-front"></i>
+                        My Vehicles
+
+                    </a>
+
+                </div>
+
+
+                <!-- ADD VEHICLE -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <a
+                        href="{% url 'add_vehicle' %}?sid={{ sid }}"
+                        class="btn btn-primary w-100 py-3">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Add Vehicle
+
+                    </a>
+
+                </div>
+
+
+                <!-- MANAGE BOOKINGS -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <a
+                        href="{% url 'owner_bookings' %}?sid={{ sid }}"
+                        class="btn btn-outline-primary w-100 py-3">
+
+                        <i class="bi bi-calendar-check"></i>
+                        Manage Bookings
+
+                    </a>
+
+                </div>
+
+
+                <!-- REVIEWS -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <a
+                        href="{% url 'owner_reviews' %}?sid={{ sid }}"
+                        class="btn btn-outline-warning w-100 py-3">
+
+                        <i class="bi bi-star-fill"></i>
+
+                        Customer Reviews
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

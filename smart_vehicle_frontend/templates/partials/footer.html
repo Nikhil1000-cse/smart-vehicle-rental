@@ -1,0 +1,245 @@
+{% load static %}
+
+<footer class="urban-footer">
+
+    <!-- =====================================================
+         FOOTER MAIN
+    ====================================================== -->
+
+    <div class="urban-footer-main">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <!-- =================================================
+                     BRAND
+                ================================================== -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="footer-brand">
+
+                        <div class="footer-logo">
+
+                            <i class="bi bi-car-front-fill"></i>
+
+                            <span>
+                                Urban<span>Drive</span>
+                            </span>
+
+                        </div>
+
+                        <p class="footer-description">
+
+                            Your trusted vehicle rental platform.
+                            Find cars, bikes and SUVs from verified
+                            vehicle owners in your city.
+
+                        </p>
+
+
+                        <!-- SOCIAL ICONS -->
+
+                        <div class="footer-social">
+
+                            <a href="#" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+
+                            <a href="#" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+
+                            <a href="#" aria-label="Twitter">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+
+                            <a href="#" aria-label="LinkedIn">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     QUICK LINKS
+                ================================================== -->
+
+                <div class="col-lg-2 col-md-6">
+
+                    <h5 class="footer-heading">
+                        Quick Links
+                    </h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'home' %}">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'vehicles' %}">
+                                Vehicles
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- =================================================
+                     SERVICES
+                ================================================== -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">
+                        Services
+                    </h5>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{% url 'vehicles' %}">
+                                Rent a Car
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'vehicles' %}">
+                                Rent a Bike
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{% url 'vehicles' %}">
+                                Rent an SUV
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Become a Vehicle Owner
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- =================================================
+                     CONTACT
+                ================================================== -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <h5 class="footer-heading">
+                        Contact Us
+                    </h5>
+
+                    <ul class="footer-contact">
+
+                        <li>
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                            <span>
+                                Jaipur, Rajasthan, India
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <i class="bi bi-envelope-fill"></i>
+
+                            <span>
+                                support@urbandrive.com
+                            </span>
+
+                        </li>
+
+                        <li>
+
+                            <i class="bi bi-telephone-fill"></i>
+
+                            <span>
+                                +91 98765 43210
+                            </span>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER BOTTOM
+    ====================================================== -->
+
+    <div class="urban-footer-bottom">
+
+        <div class="container">
+
+            <div class="footer-bottom-content">
+
+                <p class="mb-0">
+
+                    © {% now "Y" %}
+
+                    <strong>
+                        Urban Drive
+                    </strong>
+
+                    . All Rights Reserved.
+
+                </p>
+
+
+                <div class="footer-bottom-links">
+
+                    <a href="#">
+                        Privacy Policy
+                    </a>
+
+                    <a href="#">
+                        Terms & Conditions
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>

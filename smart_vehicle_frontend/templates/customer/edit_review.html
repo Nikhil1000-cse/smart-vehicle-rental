@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Review{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7 col-xl-6">
+
+            <div class="mb-4">
+
+                <a
+                    href="{% url 'my_reviews' %}"
+                    class="text-decoration-none">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back to My Reviews
+
+                </a>
+
+            </div>
+
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <h2 class="fw-bold mb-2">
+                        Edit Review
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        Update your rating or review.
+                    </p>
+
+
+                    {% if error %}
+
+                        <div class="alert alert-danger">
+                            {{ error }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Rating
+                            </label>
+
+                            <select
+                                name="rating"
+                                class="form-select"
+                                required>
+
+                                <option
+                                    value="5"
+                                    {% if review.rating == 5 %}selected{% endif %}>
+                                    ⭐⭐⭐⭐⭐ - Excellent
+                                </option>
+
+                                <option
+                                    value="4"
+                                    {% if review.rating == 4 %}selected{% endif %}>
+                                    ⭐⭐⭐⭐ - Very Good
+                                </option>
+
+                                <option
+                                    value="3"
+                                    {% if review.rating == 3 %}selected{% endif %}>
+                                    ⭐⭐⭐ - Good
+                                </option>
+
+                                <option
+                                    value="2"
+                                    {% if review.rating == 2 %}selected{% endif %}>
+                                    ⭐⭐ - Fair
+                                </option>
+
+                                <option
+                                    value="1"
+                                    {% if review.rating == 1 %}selected{% endif %}>
+                                    ⭐ - Poor
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Review
+                            </label>
+
+                            <textarea
+                                name="review"
+                                class="form-control"
+                                rows="5"
+                                maxlength="500"
+                                required>{{ review.review }}</textarea>
+
+                        </div>
+
+
+                        <div class="d-flex gap-2">
+
+                            <a
+                                href="{% url 'my_reviews' %}"
+                                class="btn btn-outline-secondary flex-fill">
+
+                                Cancel
+
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary flex-fill">
+
+                                <i class="bi bi-check-circle me-1"></i>
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

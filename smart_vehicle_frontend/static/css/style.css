@@ -1,0 +1,1173 @@
+/*  1. GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    font-family: "Poppins", sans-serif;
+
+    background-color: #f8f9fa;
+    color: #212529;
+
+    overflow-x: hidden;
+}
+
+
+/*  2. NAVBAR */
+
+.navbar {
+    min-height: 70px;
+
+    position: relative;
+
+    z-index: 1040;
+
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+/* Brand */
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+
+    color: #ffffff !important;
+
+    text-decoration: none;
+}
+
+
+/* Navbar links */
+
+.navbar .nav-link {
+    border-radius: 8px;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+
+/* 3. NAVBAR HAMBURGER BUTTON */
+
+.navbar-menu-btn{
+    width:42px;
+    height:42px;
+
+    border:none;
+    outline:none;
+
+    background:transparent !important;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-right:15px;
+
+    color:#111 !important;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.navbar-menu-btn:hover{
+    background:#f5f5f5 !important;
+}
+
+.navbar-menu-btn i{
+    font-size:30px;
+    color:#111 !important;
+}
+
+
+
+/* Overlay visible */
+
+#sidebarOverlay.sidebar-overlay.show {
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    pointer-events: auto !important;
+}
+
+
+
+
+/*  17. CARDS  */
+
+.card {
+    border: none;
+
+    border-radius: 18px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Card images */
+
+.card img {
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+}
+
+
+/*  18. BUTTONS */
+
+.btn {
+    border-radius: 10px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.btn:focus {
+    box-shadow: none;
+}
+
+
+/*  19. BADGES */
+
+.badge {
+    font-size: 0.8rem;
+
+    font-weight: 500;
+
+    border-radius: 6px;
+}
+
+
+/*  20. HERO SECTION */
+
+.hero-image {
+    width: 100%;
+
+    border-radius: 20px;
+
+    object-fit: cover;
+}
+
+
+/*  21. TABLES  */
+
+.table {
+    vertical-align: middle;
+}
+
+
+.table th {
+    font-weight: 600;
+}
+
+
+/*  22. FORMS */
+
+.form-control,
+.form-select {
+    border-radius: 9px;
+
+    min-height: 42px;
+}
+
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+
+/* 23. ALERTS  */
+
+.alert {
+    border: none;
+
+    border-radius: 12px;
+}
+
+
+/*  24. FOOTER  */
+
+footer {
+    margin-top: 50px;
+}
+
+
+/*  25. SCROLLBAR - SIDEBAR  */
+
+#sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+#sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+#sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.20);
+
+    border-radius: 10px;
+}
+
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+
+/*  26. TABLET  */
+
+@media (max-width: 991.98px) {
+
+    /* Navbar */
+
+    .navbar {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+
+    .navbar-collapse {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+
+    /* Main content */
+
+    .main-content {
+        padding: 18px;
+    }
+}
+
+
+/*  27. MOBILE  */
+
+@media (max-width: 575.98px) {
+
+    /* Navbar */
+
+    .navbar {
+        min-height: 62px;
+
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+
+    /* Hamburger */
+
+    .navbar-menu-btn {
+        width: 38px;
+        height: 38px;
+
+        margin-right: 5px;
+
+        font-size: 24px;
+    }
+
+
+    .navbar-menu-btn i {
+        font-size: 25px;
+    }
+
+
+    #sidebar .sidebar-header h4 {
+        font-size: 19px !important;
+    }
+
+
+    /* Main */
+
+    .main-content {
+        padding: 14px;
+    }
+
+
+    /* Cards */
+
+    .card {
+        border-radius: 14px;
+    }
+
+
+    .card img {
+        border-top-left-radius: 14px;
+        border-top-right-radius: 14px;
+    }
+
+
+    /* Buttons */
+
+    .btn {
+        border-radius: 8px;
+    }
+}
+
+
+/* ======================================
+   HOME CAROUSEL
+====================================== */
+
+.carousel-image{
+
+    height:650px;
+
+    object-fit:cover;
+
+    filter:brightness(55%);
+
+}
+
+.carousel-caption{
+
+    bottom:18%;
+
+}
+
+.carousel-caption h1{
+
+    font-size:58px;
+
+    font-weight:700;
+
+}
+
+.carousel-caption p{
+
+    font-size:22px;
+
+    margin:20px 0;
+
+}
+
+.carousel-caption .btn{
+
+    padding:12px 30px;
+
+    font-size:18px;
+
+    border-radius:50px;
+
+}
+
+@media(max-width:768px){
+
+.carousel-image{
+
+height:420px;
+
+}
+
+.carousel-caption h1{
+
+font-size:34px;
+
+}
+
+.carousel-caption p{
+
+font-size:17px;
+
+}
+
+}
+
+
+/* ==========================
+MODERN NAVBAR
+========================== */
+
+.navbar{
+
+padding:14px 0;
+
+background:#fff !important;
+
+box-shadow:0 5px 18px rgba(0,0,0,.06);
+
+}
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none !important;
+
+    white-space:nowrap;
+
+    flex-shrink:0;
+}
+
+
+.brand-icon{
+    font-size:36px;
+    color:#0d6efd;
+    flex-shrink:0;
+    line-height:1;
+}
+
+.brand-text{
+    display:flex;
+    align-items:center;
+
+    font-size:30px;
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+.brand-text .urban{
+    color:#111827;
+}
+
+.brand-text .drive{
+    color:#0d6efd;
+    margin-left:6px;
+}
+
+.nav-link{
+
+font-size:17px;
+
+font-weight:600;
+
+margin:0 8px;
+
+color:#222 !important;
+
+transition:.3s;
+
+}
+
+.nav-link:hover{
+
+color:#0d6efd !important;
+
+}
+
+.form-select{
+
+height:46px;
+
+min-width:210px;
+
+border-radius:40px;
+
+padding-left:18px;
+
+border:1px solid #ddd;
+
+font-weight:500;
+
+}
+
+.dropdown-menu{
+
+border:none;
+
+border-radius:15px;
+
+}
+
+
+/* ==========================================
+                HERO SECTION
+========================================== */
+
+.hero-section{
+
+    padding:80px 0;
+
+    background:#f8fbff;
+
+}
+
+.hero-badge{
+
+    display:inline-block;
+
+    background:#eaf4ff;
+
+    color:#0d6efd;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    margin-bottom:20px;
+
+}
+
+.hero-title{
+
+    font-size:56px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+    margin-bottom:20px;
+
+}
+
+.hero-text{
+
+    color:#6c757d;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-image{
+
+    border-radius:25px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+    animation:floatCar 4s ease-in-out infinite;
+
+}
+
+@keyframes floatCar{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:991px){
+
+.hero-title{
+
+font-size:40px;
+
+}
+
+.hero-section{
+
+text-align:center;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+}
+
+
+/* ===========================================
+            OWNER SECTION
+=========================================== */
+
+.owners-section{
+
+padding:90px 0;
+
+background:white;
+
+}
+
+.section-tag{
+
+display:inline-block;
+
+background:#e9f2ff;
+
+padding:8px 18px;
+
+border-radius:40px;
+
+color:#0d6efd;
+
+font-weight:600;
+
+margin-bottom:15px;
+
+}
+
+.section-title{
+
+font-size:42px;
+
+font-weight:700;
+
+margin-bottom:10px;
+
+}
+
+.section-subtitle{
+
+color:#6c757d;
+
+margin-bottom:50px;
+
+}
+
+.owner-card{
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+    height:100%;
+}
+
+.owner-card:hover{
+    transform:translateY(-8px);
+}
+
+.owner-banner{
+
+height:170px;
+
+overflow:hidden;
+
+}
+
+.owner-banner-img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+
+.owner-profile{
+
+padding:20px;
+
+text-align:center;
+
+position:relative;
+
+}
+
+.owner-avatar{
+
+width:95px;
+
+height:95px;
+
+border-radius:50%;
+
+border:5px solid white;
+
+margin-top:-70px;
+
+background:white;
+
+object-fit:cover;
+
+}
+
+.owner-profile h4{
+
+margin-top:18px;
+
+font-weight:700;
+
+}
+
+.owner-rating{
+
+font-size:18px;
+
+margin:10px 0;
+
+}
+
+.owner-profile p{
+
+color:#6c757d;
+
+margin-bottom:20px;
+
+}
+
+
+@media(max-width:768px){
+
+.brand-logo{
+
+width:40px;
+height:40px;
+
+}
+
+.brand-logo i{
+
+font-size:30px;
+
+}
+
+.brand-name{
+
+font-size:25px;
+
+}
+
+}
+
+
+/* =====================================================
+   URBANDRIVE SIDEBAR - FINAL
+===================================================== */
+
+#sidebar.app-sidebar {
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 280px !important;
+    height: 100vh !important;
+
+    background: #111827 !important;
+    color: #ffffff !important;
+
+    z-index: 2000 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    padding: 20px 15px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    transform: translateX(-100%) !important;
+
+    visibility: hidden !important;
+
+    transition:
+        transform 0.35s ease,
+        visibility 0.35s ease !important;
+}
+
+
+/* SIDEBAR OPEN */
+
+#sidebar.app-sidebar.show {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+}
+
+
+/* HEADER */
+
+#sidebar .sidebar-header {
+
+    width: 100%;
+
+    min-height: 60px;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    padding: 5px 5px 15px !important;
+}
+
+
+#sidebar .sidebar-header h4 {
+
+    margin: 0 !important;
+
+    color: #ffffff !important;
+
+    font-size: 21px !important;
+
+    font-weight: 700 !important;
+}
+
+
+#sidebar .sidebar-subtitle {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #adb5bd !important;
+
+    font-size: 12px;
+}
+
+
+/* CLOSE BUTTON */
+
+#sidebar .sidebar-close-btn {
+
+    width: 40px !important;
+
+    height: 40px !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    color: white !important;
+
+    border-radius: 8px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+#sidebar .sidebar-close-btn:hover {
+
+    background: rgba(255,255,255,0.1) !important;
+}
+
+
+#sidebar .sidebar-close-btn i {
+
+    color: #ffffff !important;
+
+    font-size: 20px;
+}
+
+
+/* DIVIDER */
+
+#sidebar .sidebar-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: rgba(255,255,255,0.15);
+
+    margin: 5px 0 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* NAVIGATION */
+
+#sidebar .sidebar-nav {
+
+    width: 100%;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    list-style: none !important;
+}
+
+
+#sidebar .sidebar-nav .nav-item {
+
+    width: 100%;
+
+    margin-bottom: 5px;
+}
+
+
+#sidebar .sidebar-nav .nav-link {
+
+    width: 100% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 12px;
+
+    padding: 12px 10px !important;
+
+    border-radius: 9px !important;
+
+    background: transparent !important;
+
+    color: #ffffff !important;
+
+    text-decoration: none !important;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+#sidebar .sidebar-nav .nav-link i {
+
+    width: 22px;
+
+    flex-shrink: 0;
+
+    font-size: 18px;
+
+    color: #ffffff !important;
+
+    text-align: center;
+}
+
+
+#sidebar .sidebar-nav .nav-link:hover {
+
+    background: rgba(255,255,255,0.10) !important;
+
+    color: #ffffff !important;
+}
+
+
+#sidebar .sidebar-nav .nav-link.active {
+
+    background: #0d6efd !important;
+
+    color: #ffffff !important;
+}
+
+
+/* BOTTOM */
+
+#sidebar .sidebar-bottom {
+
+    width: 100%;
+
+    margin-top: auto !important;
+
+    padding-top: 15px;
+}
+
+
+/* LOGOUT */
+
+#sidebar .sidebar-logout {
+
+    width: 100%;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 12px;
+
+    padding: 12px 10px;
+
+    border-radius: 9px;
+
+    color: #ff6b6b !important;
+
+    text-decoration: none !important;
+
+    font-size: 14px;
+
+    font-weight: 500;
+}
+
+
+#sidebar .sidebar-logout:hover {
+
+    background: rgba(220,53,69,0.15);
+
+    color: #ffffff !important;
+}
+
+
+/* =====================================================
+   SIDEBAR OVERLAY
+===================================================== */
+
+#sidebarOverlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+
+    height: 100vh;
+
+    background: rgba(0,0,0,0.45);
+
+    z-index: 1990;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+
+#sidebarOverlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   HAMBURGER
+===================================================== */
+
+.navbar-menu-btn {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    background: transparent;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    color: #111827;
+
+    z-index: 2050;
+}
+
+
+.navbar-menu-btn i {
+
+    font-size: 28px;
+
+    color: #111827;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body.sidebar-open {
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 575.98px) {
+
+    #sidebar.app-sidebar {
+
+        width: 280px !important;
+
+        transform: translateX(-100%) !important;
+    }
+
+    #sidebar.app-sidebar.show {
+
+        transform: translateX(0) !important;
+    }
+}
